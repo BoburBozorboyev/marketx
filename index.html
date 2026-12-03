@@ -102,6 +102,9 @@ details.emp summary::-webkit-details-marker{display:none}
 #ttabs .chip,#atabs .chip{text-align:center;white-space:normal;padding:8px 4px;line-height:1.25;border-radius:12px}
 #ttabs .chip b{display:block;font-size:13px}
 .tbadge{display:inline-block;background:var(--pri);color:#fff;border-radius:12px;padding:1px 8px;font-size:13px;margin-left:6px;vertical-align:middle}
+.it .r .rp{font-size:16px;font-weight:700;color:var(--pri)}
+.it .r .rq{font-size:12px;font-weight:400;color:var(--mute)}
+.it .r .rq.no{color:var(--bad)}
 .bigcode{font-size:84px;font-weight:900;color:var(--pri);text-align:center;line-height:1;margin:10px 0;font-variant-numeric:tabular-nums;letter-spacing:2px}
 .hint{font-size:13px;color:var(--mute);background:#fff8e6;border:1px solid #f1dca6;border-radius:9px;padding:8px 10px;margin:8px 0}
 </style>
@@ -435,10 +438,21 @@ async function itemByBarcode(code) {
   } catch (e) { if (e.code == null) throw e; }
   return null;
 }
+// Tanlash ro'yxatlaridagi qator: o'ngda sotuv narxi (tannarx emas) va qoldiq
+function itemRow(x, i) {
+  const q = x.quantity ? x.quantity.common : null, unit = x.item.unit && x.item.unit.name ? ' ' + esc(x.item.unit.name) : '';
+  return '<div class="it" data-i="' + i + '">' + photo(x, 'thumb') + '<div class="main"><div class="t">' + esc(x.item.name) + '</div><div class="s">Kod: ' + esc(x.item.code) + (x.item.articul ? ' · Art: ' + esc(x.item.articul) : '') + '</div></div>' +
+    '<div class="r"><div class="rp">' + (x.price != null ? fmt(x.price, 2) : '—') + '</div>' + (q != null ? '<div class="rq' + (q <= 0 ? ' no' : '') + '">qoldiq: ' + fmt(q) + unit + '</div>' : '') + '</div></div>';
+}
+const ptLine = list => { const x = list.find(z => z.pricetype && z.pricetype.name); return x ? '<div class="muted" style="margin:-4px 0 6px">Narx turi: ' + esc(x.pricetype.name) + '</div>' : ''; };
+// Standart narx turi: «Mahsulot ma'lumoti»da tanlangani yoki ro'yxatdagi birinchisi
+function defaultPT() {
+  const l = LS.get('lookup', {}); if (l.p) return l.p;
+  const pts = REF.pricetype || LS.get('ref_pricetype', []); return pts && pts[0] ? pts[0].id : 0;
+}
 function pickItem(list, title) {
   return new Promise(res => {
-    const m = sheet('<h3>' + esc(title || 'Mahsulotni tanlang') + '</h3><div class="list">' + list.map((x, i) =>
-      '<div class="it" data-i="' + i + '">' + photo(x, 'thumb') + '<div class="main"><div class="t">' + esc(x.item.name) + '</div><div class="s">Kod: ' + esc(x.item.code) + (x.item.articul ? ' · Art: ' + esc(x.item.articul) : '') + '</div></div><div class="r">' + fmt(x.quantity && x.quantity.common) + '</div></div>').join('') +
+    const m = sheet('<h3>' + esc(title || 'Mahsulotni tanlang') + '</h3>' + ptLine(list) + '<div class="list">' + list.map(itemRow).join('') +
       '</div><button class="btn sec" style="margin-top:10px">Bekor qilish</button>');
     m.querySelectorAll('.it').forEach(el => el.onclick = () => { m.remove(); res(list[+el.dataset.i]); });
     m.querySelector('.btn').onclick = () => { m.remove(); res(null); };
@@ -737,7 +751,7 @@ function screenBarcodes(preItem) {
     setTitle('Shtrix kod qo\'shish');
     let selected = preItem || null, types = [], codes = [];
     try { types = await ref('barcodetype'); } catch (e) { toast(e.message, 'bad'); }
-    CAT.ensure(0, 0);
+    const PT = defaultPT(); CAT.ensure(0, PT);
     const defType = () => { const ean = types.find(t => /ean.?13/i.test(t.name)); return LS.get('bctype', (ean || types[0] || {}).id); };
 
     const render = async () => {
@@ -826,14 +840,14 @@ function screenBarcodes(preItem) {
     const onSearch = term => busy(null, async () => {
       const mk = parseMark(term);
       if (mk) {
-        const hit = await itemByMark(mk);
+        const hit = await itemByMark(mk, 0, PT);
         if (hit) { selected = hit.item; beep(true); return render(); }
         beep(false);
-        const att = await attachFlow(mk.ean);
+        const att = await attachFlow(mk.ean, 0, PT);
         if (att) { selected = att; render(); }
         return;
       }
-      const c = CAT.peek(0, 0);
+      const c = CAT.peek(0, PT) || CAT.peek(0, 0);
       if (c) {
         const r = CAT.find(c, term);
         if (r.exact) { selected = r.exact; beep(true); return render(); }
@@ -842,13 +856,13 @@ function screenBarcodes(preItem) {
       }
       const owner = /^\S{4,}$/.test(term) ? await itemByBarcode(term) : null;
       if (owner) {
-        const r = await api('item/getext', { filters: [F('id', owner)], limit: 1 });
+        const r = await api('item/getext', { filters: PT ? [F('id', owner), F('price_type_id', PT)] : [F('id', owner)], limit: 1, image_size: 'Small' });
         if (r.result && r.result[0]) { selected = r.result[0]; beep(true); return render(); }
       }
-      const list = /^\d{8,14}$/.test(term) ? [] : await findItems(term, null, null, 30);
+      const list = /^\d{8,14}$/.test(term) ? [] : await findItems(term, null, PT, 30);
       if (list.length === 1) { selected = list[0]; return render(); }
       if (list.length) { const p = await pickItem(list); if (p) { selected = p; render(); } return; }
-      if (/^\S{6,}$/.test(term)) { const att = await attachFlow(term); if (att) { selected = att; render(); } }
+      if (/^\S{6,}$/.test(term)) { const att = await attachFlow(term, 0, PT); if (att) { selected = att; render(); } }
       else { beep(false); toast('Topilmadi', 'bad'); }
     });
 
@@ -858,6 +872,7 @@ function screenBarcodes(preItem) {
 
 // Skanerlangan yangi kodni mahsulotga biriktirish
 function attachFlow(code, stockId, ptId) {
+  if (!ptId) ptId = defaultPT();
   return new Promise(async res => {
     let types = [];
     try { types = await ref('barcodetype'); } catch (e) { toast(e.message, 'bad'); return res(null); }
@@ -876,7 +891,7 @@ function attachFlow(code, stockId, ptId) {
         const loc = c ? CAT.find(c, q) : null;
         const locList = loc ? (loc.exact ? [loc.exact] : loc.list) : [];
         list = locList.length ? locList : await findItems(q, stockId, ptId, 25);
-        m.querySelector('#al').innerHTML = list.map((x, i) => '<div class="it" data-i="' + i + '"><div class="main"><div class="t">' + esc(x.item.name) + '</div><div class="s">Kod: ' + esc(x.item.code) + '</div></div></div>').join('') || '<div class="empty">Topilmadi</div>';
+        m.querySelector('#al').innerHTML = list.length ? ptLine(list) + list.map(itemRow).join('') : '<div class="empty">Topilmadi</div>';
         m.querySelectorAll('#al .it').forEach(el => el.onclick = async () => {
           const x = list[+el.dataset.i];
           if (!await confirmBox('«' + esc(code) + '» shtrix kodini «' + esc(x.item.name) + '» mahsulotiga biriktirasizmi?', 'Biriktirish')) return;
@@ -955,7 +970,7 @@ async function screenAdmin() {
   $('#en').addEventListener('keydown', e => { if (e.key === 'Enter') $('#ea').click(); });
   load(); loadLog();
 }
-function adminLogin() {
+function adminLogin(next) {
   $('#view').innerHTML = '<div class="card"><div style="font-size:40px;text-align:center">🔐</div><label>Administrator paroli</label><input id="ap" type="password" autocomplete="off">' +
     '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="arm" style="width:auto"> Shu telefonda eslab qolish (faqat o\'z telefoningizda)</label>' +
     '<button class="btn" id="ago" style="margin-top:10px">Kirish</button></div>';
@@ -965,7 +980,7 @@ function adminLogin() {
     ADMIN = $('#ap').value; if (!ADMIN) throw new Error('Parolni kiriting');
     try { await adminApi('list'); } catch (err) { ADMIN = ''; throw err; }
     if ($('#arm').checked) LS.set('admin', ADMIN);
-    screenAdmin();
+    (next || screenAdmin)();
   });
 }
 
@@ -1147,7 +1162,7 @@ async function screenTasks() {
 // ---------- Administrator: vazifalarni boshqarish ----------
 async function screenTasksAdmin() {
   setTitle('Vazifalar boshqaruvi');
-  if (!ADMIN) return adminLogin();
+  if (!ADMIN) return adminLogin(screenTasksAdmin);
   let tab = LS.get('tatab', 'd'), data = null, date = '', month = '';
   $('#view').innerHTML = '<div class="chips" id="atabs" style="padding-top:0;margin-bottom:10px"></div><div id="abody"><div class="empty"><span class="spin dk"></span></div></div>';
   const load = async () => {
