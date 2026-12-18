@@ -182,7 +182,7 @@ function lockOut(msg) {
     $('#back').style.visibility = 'hidden';
     $('#view').innerHTML = '<div class="card" style="text-align:center;padding:28px 16px"><div style="font-size:52px">🔒</div><div class="big" style="margin:8px 0">' + esc(msg || 'Kirish yopilgan') + '</div>' +
       '<p class="muted">Bu telefondagi do\'kon ma\'lumotlari o\'chirildi. Ishlash uchun administratordan yangi kod oling.</p><button class="btn" id="tos">Sozlamalar</button></div>';
-    $('#tos').onclick = () => { lockedOut = false; go(screenSettings, false); };
+    $('#tos').onclick = () => openSettings();
   }, 0);
 }
 const F = (field, value, op) => ({ Field: field, Operator: op || 'Equal', Value: String(value) });
@@ -358,7 +358,34 @@ async function go(screen, push) {
 }
 async function back() { if (!stack.length) return; const s = stack.pop(); await go(s, false); }
 $('#back').onclick = back;
-$('#gear').onclick = () => go(screenSettings);
+$('#gear').onclick = () => openSettings();
+// Sozlamalar faqat administrator paroli bilan ochiladi (birinchi o'rnatishda ham).
+// Parol serverda tekshiriladi. «Eslab qolish» faqat administratorning o'z telefonida.
+function openSettings() {
+  if (LS.get('admin', '') && serverUrl()) { ADMIN = LS.get('admin', ''); return go(screenSettings); }
+  const first = !serverUrl();
+  const m = sheet('<div style="font-size:40px;text-align:center">🔐</div><h3 style="text-align:center">Sozlamalar himoyalangan</h3>' +
+    '<p class="muted" style="text-align:center;margin-top:0">Davom etish uchun administrator paroli kerak.</p>' +
+    (first ? '<label>Server manzili</label><input id="gs" placeholder="https://marketx.login.workers.dev" autocomplete="off">' : '') +
+    '<label>Administrator paroli</label><input id="gp" type="password" autocomplete="off">' +
+    '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="gr" style="width:auto"> Shu telefonda eslab qolish (faqat o\'z telefoningizda)</label>' +
+    '<div class="row" style="margin-top:12px"><button class="btn sec" id="gx">Bekor qilish</button><button class="btn" id="go">Kirish</button></div>');
+  const inp = m.querySelector('#gs') || m.querySelector('#gp'); inp.focus();
+  m.querySelector('#gp').addEventListener('keydown', e => { if (e.key === 'Enter') m.querySelector('#go').click(); });
+  m.querySelector('#gx').onclick = () => m.remove();
+  m.querySelector('#go').onclick = e => busy(e.currentTarget, async () => {
+    const pw = m.querySelector('#gp').value;
+    if (first && !m.querySelector('#gs').value.trim()) throw new Error('Server manzilini kiriting');
+    if (!pw) throw new Error('Parolni kiriting');
+    const oldServer = CFG.server;
+    if (first) CFG = Object.assign({}, CFG, { server: m.querySelector('#gs').value.trim() });
+    ADMIN = pw;
+    try { await adminApi('list'); }
+    catch (err) { ADMIN = LS.get('admin', ''); if (first) CFG = Object.assign({}, CFG, { server: oldServer }); throw err.code === 401 ? new Error('Parol noto\'g\'ri') : err; }
+    if (m.querySelector('#gr').checked) LS.set('admin', pw);
+    m.remove(); lockedOut = false; go(screenSettings);
+  });
+}
 const setTitle = t => { $('#title').textContent = t; document.title = t + ' · MarketX'; };
 
 // ---------- Skaner paneli ----------
@@ -539,7 +566,14 @@ const looksLikeCode = t => /^\d{6,14}$/.test(t) || /^\S{8,}$/.test(t);
 // =========================================================
 async function screenHome() {
   setTitle('MarketX');
-  if (!serverUrl()) { stack.length = 0; return go(screenSettings, false); }
+  ADMIN = LS.get('admin', ''); // xotirada qolgan parol bosh ekranga qaytganda o'chiriladi
+  if (!serverUrl()) {
+    $('#view').innerHTML = '<div class="banner"><img src="icon-192.png" alt=""><div><b>MarketX</b><span>Do\'kon xodimlari uchun</span></div></div>' +
+      '<div class="card" style="text-align:center;padding:24px 16px"><div style="font-size:44px">🔐</div><div class="big" style="margin:6px 0">Ilova hali sozlanmagan</div>' +
+      '<p class="muted">Sozlashni faqat administrator bajaradi.</p><button class="btn" id="setup">⚙ Sozlash (administrator)</button></div>';
+    $('#setup').onclick = () => openSettings();
+    return;
+  }
   $('#view').innerHTML = '<div class="banner"><img src="icon-192.png" alt=""><div><b>MarketX</b><span>' + (LS.get('me', '') ? '👤 ' + esc(LS.get('me', '')) : 'Do\'kon xodimlari uchun') + '</span></div></div><div class="tiles">' +
     '<div class="tile" data-k="scale"><span class="ic">⚖️</span>Tarozi kodlari<div class="muted">Vazn bilan sotiladigan mahsulotlar kodi</div></div>' +
     '<div class="tile y" data-k="lookup"><span class="ic">🔎</span>Mahsulot ma\'lumoti<div class="muted">Narx, qoldiq va shtrix kodlar</div></div>' +
@@ -574,7 +608,7 @@ async function screenSettings() {
     catch (err) { $('#res').innerHTML = '❌ ' + esc(err.message); }
     finally { CFG = old; }
   });
-  $('#save').onclick = () => { lockedOut = false; try { localStorage.removeItem('mtsd_me'); } catch (e) {} CFG = read(); LS.set('cfg', CFG); clearRefs(); CAT.reset(); toast('Saqlandi', 'ok'); stack.length = 0; go(screenHome, false); };
+  $('#save').onclick = () => { lockedOut = false; ADMIN = LS.get('admin', ''); try { localStorage.removeItem('mtsd_me'); } catch (e) {} CFG = read(); LS.set('cfg', CFG); clearRefs(); CAT.reset(); toast('Saqlandi', 'ok'); stack.length = 0; go(screenHome, false); };
 }
 
 // ---------- Tarozi kodlari ----------
