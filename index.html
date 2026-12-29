@@ -112,6 +112,9 @@ details.emp summary::-webkit-details-marker{display:none}
 #ttabs,#atabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible}
 #ttabs .chip,#atabs .chip{text-align:center;white-space:normal;padding:8px 4px;line-height:1.25;border-radius:12px}
 #ttabs .chip b{display:block;font-size:13px}
+.pill.kt-shared{background:#e6f1fb;color:#0c447c}.pill.kt-each{background:#faeeda;color:#854f0b}.pill.kt-personal{background:#eaf3de;color:#3b6d11}
+.bar.multi{display:flex}.bar.multi i{border-radius:0}
+.ctb{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}.ctb i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}.ctb span{flex:1}
 .tbadge{display:inline-block;background:var(--pri);color:#fff;border-radius:12px;padding:1px 8px;font-size:13px;margin-left:6px;vertical-align:middle}
 .it .r .rp{font-size:16px;font-weight:700;color:var(--pri)}
 .it .r .rq{font-size:12px;font-weight:400;color:var(--mute)}
@@ -1044,7 +1047,7 @@ function attachFlow(code, stockId, ptId) {
 // ADMINISTRATOR: xodimlar kodlari va jurnal
 // =========================================================
 const dt = t => t ? new Date(t).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
-const ACTS = { barcode_add: '🏷️ Shtrix kod qo\'shdi', emp_add: '➕ Xodim qo\'shildi', emp_close: '🔒 Kirish yopildi', emp_open: '🔓 Kirish ochildi', emp_newcode: '🔄 Yangi kod berildi', emp_delete: '🗑️ Xodim o\'chirildi', task_add: '📌 Topshiriq berildi', bonus_on: '🎁 Bonus berildi', bonus_off: '✖️ Bonus bekor qilindi' };
+const ACTS = { barcode_add: '🏷️ Shtrix kod qo\'shdi', emp_add: '➕ Xodim qo\'shildi', emp_close: '🔒 Kirish yopildi', emp_open: '🔓 Kirish ochildi', emp_newcode: '🔄 Yangi kod berildi', emp_delete: '🗑️ Xodim o\'chirildi', task_add: '📌 Topshiriq berildi', bonus_on: '🎁 Bonus berildi', bonus_off: '✖️ Bonus bekor qilindi', team_bonus_on: '🎁 Jamoa bonusi', team_bonus_off: '✖️ Jamoa bonusi bekor qilindi' };
 async function screenAdmin() {
   setTitle('Administrator');
   if (!serverUrl()) { $('#view').innerHTML = '<div class="card empty">Avval sozlamalarda server manzilini kiriting.</div>'; return; }
@@ -1185,6 +1188,12 @@ const tm = t => t ? new Date(t).toLocaleTimeString('ru-RU', { hour: '2-digit', m
 const dshort = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '';
 const ST = { done: ['⏳', 'Tekshiruvda', '#9a6700'], ok: ['✅', 'Qabul qilindi', 'var(--ok)'], ret: ['↩️', 'Qaytarildi', 'var(--bad)'] };
 const stBadge = r => { const s = ST[r.st] || ST.done; return '<span class="pill" style="background:#fff;border:1px solid ' + s[2] + ';color:' + s[2] + '">' + s[0] + ' ' + s[1] + '</span>'; };
+const KINDS = { shared: ['👥', 'Umumiy', 'Bittasi bajaradi — hammaga hisoblanadi'], each: ['🔁', 'Har kim', 'Har bir xodim o\'zi bajaradi'], personal: ['👤', 'Shaxsiy', 'Faqat tanlangan xodimlarga'] };
+const kindOfX = x => x.kind || (Array.isArray(x.who) ? 'personal' : 'each');
+const kindTag = x => { const k = KINDS[kindOfX(x)]; return '<span class="pill kt-' + kindOfX(x) + '">' + k[0] + ' ' + k[1] + '</span>'; };
+const som = v => Math.round(Number(v) || 0).toLocaleString('ru-RU');
+const bonusNum = t => { const d = String(t || '').replace(/\D/g, ''); return d ? +d : 0; };
+const SEG = ['#d32f2f', '#ef9f27', '#fac775', '#b71c1c', '#f4a300', '#8d6e00'];
 const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
 const monName = m => m ? MONTHS[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4) : '';
 
@@ -1231,7 +1240,8 @@ async function screenTasks() {
     const c = counts();
     $('#ttabs').innerHTML = [['d', '✅ Kunlik', c.d], ['t', '📌 Topshiriq', c.t], ['m', '🏆 Oylik', c.m + ' ta']].map(([k, n, b]) =>
       '<div class="chip' + (tab === k ? ' on' : '') + '" data-t="' + k + '">' + n + ' <b>' + b + '</b></div>').join('');
-    $('#ttabs').querySelectorAll('.chip').forEach(ch => ch.onclick = () => { tab = ch.dataset.t; LS.set('ttab', tab); draw(); });
+    // Vkladka almashganda yangilaymiz — umumiy vazifalarni boshqalar bajargan bo'lishi mumkin
+    $('#ttabs').querySelectorAll('.chip').forEach(ch => ch.onclick = () => { tab = ch.dataset.t; LS.set('ttab', tab); draw(); load(); });
     const el = $('#tbody');
     if (tab === 'd') {
       const done = data.checklist.filter(x => x.rep && x.rep.st !== 'ret').length, all = data.checklist.length;
@@ -1253,14 +1263,16 @@ async function screenTasks() {
     const icon = !r ? '⬜' : (ST[r.st] || ST.done)[0];
     return '<div class="card tk' + (r && r.st === 'ok' ? ' okd' : '') + '"><div class="row" style="align-items:flex-start"><div style="flex:0 0 28px;font-size:22px">' + icon + '</div><div style="flex:1;min-width:0">' +
       '<div class="t" style="font-weight:600">' + esc(x.title) + '</div>' + (x.desc ? '<div class="muted">' + esc(x.desc) + '</div>' : '') +
-      '<div style="margin-top:4px">' + (x.photo ? '<span class="pill">📷 rasm kerak</span> ' : '') + (kind === 't' && x.due ? '<span class="pill" style="' + (overdue ? 'background:#fde2e1;color:var(--bad)' : '') + '">📅 ' + dshort(x.due) + '</span> ' : '') + (r ? stBadge(r) : '') + '</div>' +
-      (r ? '<div class="muted" style="margin-top:4px">' + tm(r.t) + (r.note ? ' · ' + esc(r.note) : '') + '</div>' + phImg(r.ph) : '') +
+      '<div style="margin-top:4px">' + kindTag(x) + ' ' + (x.photo ? '<span class="pill">📷 rasm kerak</span> ' : '') + (kind === 't' && x.due ? '<span class="pill" style="' + (overdue ? 'background:#fde2e1;color:var(--bad)' : '') + '">📅 ' + dshort(x.due) + '</span> ' : '') + (r ? stBadge(r) : '') + '</div>' +
+      (r && x.kind === 'shared' ? '<div style="margin-top:4px;color:var(--ok);font-weight:600">✅ Bajardi: ' + (r.mine ? 'siz' : esc(r.name || '—')) + ' · ' + tm(r.t) + '</div>' + (r.note ? '<div class="muted">' + esc(r.note) + '</div>' : '') + phImg(r.ph)
+        : r ? '<div class="muted" style="margin-top:4px">' + tm(r.t) + (r.note ? ' · ' + esc(r.note) : '') + '</div>' + phImg(r.ph) : '') +
       (r && r.st === 'ret' && r.rc ? '<div class="hint" style="background:#fde2e1;border-color:#f5b5b1">Administrator: ' + esc(r.rc) + '</div>' : '') +
       '</div></div>' +
       (!r || r.st === 'ret' ? '<button class="btn" data-do="rep" data-k="' + kind + '" data-id="' + x.id + '" style="margin-top:8px">✔️ Bajarildi</button>'
-        : r.st === 'done' ? '<button class="btn sec sm" data-do="undo" data-k="' + kind + '" data-id="' + x.id + '" style="margin-top:8px">Bekor qilish</button>' : '') + '</div>';
+        : r.st === 'done' && (x.kind !== 'shared' || r.mine) ? '<button class="btn sec sm" data-do="undo" data-k="' + kind + '" data-id="' + x.id + '" style="margin-top:8px">Bekor qilish</button>' : '') + '</div>';
   };
   const goalCard = g => {
+    if (g.team) return teamCard(g);
     const pct = Math.min(100, Math.round(g.sum / g.target * 100));
     return '<div class="card tk"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:17px">' + esc(g.title) + '</div>' + (g.desc ? '<div class="muted">' + esc(g.desc) + '</div>' : '') + '</div>' +
       (g.bonus ? '<div class="bonus">🎁 ' + esc(g.bonus) + '</div>' : '') + '</div>' +
@@ -1270,6 +1282,21 @@ async function screenTasks() {
         (e.note ? '<div class="s">' + esc(e.note) + '</div>' : '') + (e.st === 'ret' && e.rc ? '<div class="s" style="color:var(--bad)">Administrator: ' + esc(e.rc) + '</div>' : '') + phImg(e.ph) + '</div>' +
         (e.st === 'done' && !g.award ? '<button class="btn sec sm" data-do="undo" data-k="m" data-id="' + g.id + '" data-e="' + e.id + '">✕</button>' : '') + '</div>').join('') + '</div>' : '') +
       (g.award ? '' : '<button class="btn" data-do="rep" data-k="m" data-id="' + g.id + '" style="margin-top:8px">➕ Hisobot qo\'shish</button>') + '</div>';
+  };
+  const entryList = (g, locked) => g.entries.length ? '<div class="muted" style="margin-top:8px">Mening hisobotlarim</div><div class="list">' + g.entries.slice().reverse().map(e => '<div class="it" style="cursor:default;align-items:flex-start"><div class="main"><div class="s">' + new Date(e.t).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · <b style="color:var(--ink)">+' + fmt(e.n) + '</b> ' + stBadge(e) + '</div>' +
+    (e.note ? '<div class="s">' + esc(e.note) + '</div>' : '') + (e.st === 'ret' && e.rc ? '<div class="s" style="color:var(--bad)">Administrator: ' + esc(e.rc) + '</div>' : '') + phImg(e.ph) + '</div>' +
+    (e.st === 'done' && !locked ? '<button class="btn sec sm" data-do="undo" data-k="m" data-id="' + g.id + '" data-e="' + e.id + '">✕</button>' : '') + '</div>').join('') + '</div>' : '';
+  const teamCard = g => {
+    const tot = g.teamSum || 0, pct = Math.min(100, Math.round(tot / g.target * 100));
+    const c = g.contrib || [];
+    return '<div class="card tk"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><span class="pill kt-shared">👥 Jamoa maqsadi</span><div style="font-weight:700;font-size:17px;margin-top:4px">' + esc(g.title) + '</div>' + (g.desc ? '<div class="muted">' + esc(g.desc) + '</div>' : '') + '</div>' +
+      (g.bonus ? '<div class="bonus">🎁 ' + esc(g.bonus) + '</div>' : '') + '</div>' +
+      '<div class="row" style="margin-top:8px"><div class="bar multi" style="flex:1">' + c.map((x, i) => '<i style="width:' + (g.target ? Math.min(100, x.sum / g.target * 100) : 0) + '%;background:' + SEG[i % SEG.length] + '"></i>').join('') + '</div><b style="flex:0 0 auto">' + fmt(tot) + ' / ' + fmt(g.target) + (g.unit ? ' ' + esc(g.unit) : '') + '</b></div>' +
+      '<div style="margin-top:6px">' + c.map((x, i) => '<div class="ctb"><i style="background:' + SEG[i % SEG.length] + '"></i><span>' + esc(x.name) + (x.me ? ' <b>(siz)</b>' : '') + '</span><b>' + fmt(x.sum) + '</b><span class="muted" style="flex:0 0 42px;text-align:right">' + (tot ? Math.round(x.sum / tot * 100) : 0) + '%</span></div>').join('') + '</div>' +
+      (g.awarded ? '<div class="hint" style="background:#dff3e8;border-color:#a8dcbf">🎉 Jamoa bonusi tasdiqlandi! Sizning ulushingiz: <b>' + som(g.myShare) + ' so\'m</b></div>'
+        : pct >= 100 ? '<div class="hint">🔥 Jamoa maqsadi bajarildi — administrator tasdiqlashini kuting</div>' : '<div class="muted" style="margin-top:4px">Maqsadgacha ' + fmt(Math.max(0, g.target - tot)) + ' ' + esc(g.unit || '') + ' qoldi</div>') +
+      entryList(g, g.awarded) +
+      (g.awarded ? '' : '<button class="btn" data-do="rep" data-k="m" data-id="' + g.id + '" style="margin-top:8px">➕ Hisobot qo\'shish</button>') + '</div>';
   };
   const act = async b => {
     const kind = b.dataset.k, id = b.dataset.id;
@@ -1303,21 +1330,75 @@ async function screenTasksAdmin() {
   const emps = () => data.employees.filter(e => e.active);
   const assignees = x => !x.who || x.who === 'all' ? emps() : data.employees.filter(e => x.who.includes(e.id));
   const whoText = x => !x.who || x.who === 'all' ? 'Hammaga' : assignees(x).map(e => e.name).join(', ') || '—';
+  const itemSub = x => kindTag(x) + ' ' + (x.photo ? '📷 · ' : '') + (kindOfX(x) === 'personal' ? esc(whoText(x)) : 'Hammaga');
   const revBtns = (kind, emp, id, entry, r) => r.st === 'done' || r.st === 'ret' || r.st === 'ok'
     ? '<div class="row" style="margin-top:6px">' + (r.st !== 'ok' ? '<button class="btn sm" data-rv="ok" data-k="' + kind + '" data-emp="' + emp + '" data-id="' + id + '"' + (entry ? ' data-e="' + entry + '"' : '') + '>✅ Qabul</button>' : '') +
       (r.st !== 'ret' ? '<button class="btn sm sec" data-rv="ret" data-k="' + kind + '" data-emp="' + emp + '" data-id="' + id + '"' + (entry ? ' data-e="' + entry + '"' : '') + ' style="color:var(--bad);border-color:var(--bad)">↩️ Qaytarish</button>' : '') + '</div>' : '';
   const repLine = (r) => '<div class="s">' + tm(r.t) + ' ' + stBadge(r) + (r.note ? ' · ' + esc(r.note) : '') + '</div>' + (r.rc ? '<div class="s" style="color:var(--bad)">Izoh: ' + esc(r.rc) + '</div>' : '') + phImg(r.ph);
 
+  const sumR = r => ((r && r.e) || []).filter(z => z.st !== 'ret').reduce((a, z) => a + (Number(z.n) || 0), 0);
+  const teamContrib = (g, as) => as.map(e => ({ e, r: ((data.reports[e.id] || {}).m || {})[g.id] || { e: [] } })).map(o => Object.assign(o, { sum: sumR(o.r) })).sort((x, y) => y.sum - x.sum);
+  const teamAdminCard = (g, as) => {
+    const c = teamContrib(g, as), tot = c.reduce((a, x) => a + x.sum, 0), pct = Math.min(100, Math.round(tot / g.target * 100)), A = g.teamAward;
+    return '<div class="card tk"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><span class="pill kt-shared">👥 Jamoa maqsadi</span><div style="font-weight:700;font-size:17px;margin-top:4px">' + esc(g.title) + '</div>' + (g.desc ? '<div class="muted">' + esc(g.desc) + '</div>' : '') +
+      '<div class="s muted">Maqsad: ' + fmt(g.target) + ' ' + esc(g.unit || '') + (g.photo ? ' · 📷' : '') + ' · ' + esc(whoText(g)) + '</div></div>' + (g.bonus ? '<div class="bonus">🎁 ' + esc(g.bonus) + '</div>' : '') +
+      '<button class="btn sm sec" data-ed="goal" data-id="' + g.id + '" style="flex:0 0 auto;margin-left:6px">✏️</button></div>' +
+      '<div class="row" style="margin-top:8px"><div class="bar multi" style="flex:1">' + c.map((x, i) => '<i style="width:' + Math.min(100, x.sum / g.target * 100) + '%;background:' + SEG[i % SEG.length] + '"></i>').join('') + '</div><b style="flex:0 0 auto">' + fmt(tot) + ' / ' + fmt(g.target) + '</b></div>' +
+      c.map((x, i) => '<details class="emp"><summary><span class="ctb" style="display:inline-flex;width:100%"><i style="background:' + SEG[i % SEG.length] + '"></i><span><b>' + esc(x.e.name) + '</b></span><b>' + fmt(x.sum) + '</b><span class="muted" style="flex:0 0 42px;text-align:right">' + (tot ? Math.round(x.sum / tot * 100) : 0) + '%</span>' + (A ? '<span class="pill base" style="margin-left:6px">🎁 ' + som(A.shares[x.e.id]) + '</span>' : '') + '</span></summary>' +
+        (x.r.e || []).slice().reverse().map(z => '<div class="it" style="cursor:default;align-items:flex-start"><div class="main"><div class="s"><b style="color:var(--ink)">+' + fmt(z.n) + '</b> · ' + new Date(z.t).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' ' + stBadge(z) + '</div>' + (z.note ? '<div class="s">' + esc(z.note) + '</div>' : '') + phImg(z.ph) + (A ? '' : revBtns('m', x.e.id, g.id, z.id, z)) + '</div></div>').join('') + '</details>').join('') +
+      (A ? '<div class="hint" style="background:#dff3e8;border-color:#a8dcbf">🎁 Jamoa bonusi tasdiqlandi: <b>' + som(A.total) + ' so\'m</b> (' + ({ equal: 'teng', share: 'hissaga qarab', manual: 'qo\'lda' }[A.mode] || '') + ')</div><button class="btn sm sec" data-taw="' + g.id + '" data-on="0">Bonusni bekor qilish</button>'
+        : '<button class="btn sm' + (pct >= 100 ? '' : ' sec') + '" data-taw="' + g.id + '" data-on="1" style="margin-top:6px">🎁 Jamoa bonusini tasdiqlash' + (pct >= 100 ? ' · 🔥 bajarildi' : '') + '</button>') + '</div>';
+  };
+  // Jamoa bonusini taqsimlash oynasi: teng / hissaga qarab / qo'lda
+  const teamAwardSheet = (g, as) => new Promise(res => {
+    const c = teamContrib(g, as), tot = c.reduce((a, x) => a + x.sum, 0);
+    let mode = 'share';
+    const m = sheet('<h3>🎁 Jamoa bonusi</h3><div class="muted">' + esc(g.title) + ' · ' + fmt(tot) + '/' + fmt(g.target) + '</div>' +
+      '<label>Bonus summasi (so\'m)</label><input id="tb" inputmode="numeric" value="' + (bonusNum(g.bonus) || '') + '">' +
+      '<label>Qanday bo\'lamiz?</label>' + [['equal', 'Teng bo\'lish'], ['share', 'Hissaga qarab (foiz bo\'yicha)'], ['manual', 'Qo\'lda kiritish']].map(([k, t]) =>
+        '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="radio" name="tm" value="' + k + '" style="width:20px;height:20px"' + (k === mode ? ' checked' : '') + '> ' + t + '</label>').join('') +
+      '<div style="border-top:1px solid var(--line);margin:10px 0 6px"></div>' +
+      c.map((x, i) => '<div class="row" style="margin-bottom:6px"><span style="flex:1">' + esc(x.e.name) + ' <span class="muted">· ' + (tot ? Math.round(x.sum / tot * 100) : 0) + '%</span></span><input data-sh="' + i + '" inputmode="numeric" style="flex:0 0 130px;text-align:right"></div>').join('') +
+      '<div class="row"><span class="muted" style="flex:1">Jami</span><b id="tj"></b></div><div id="tw" class="muted" style="min-height:18px"></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn sec" data-a="0">Bekor</button><button class="btn" data-a="1">Tasdiqlash</button></div>');
+    const ins = [...m.querySelectorAll('[data-sh]')], T = () => Math.max(0, Math.round(Number(String(m.querySelector('#tb').value).replace(/\D/g, '')) || 0));
+    const total = () => { const s = ins.reduce((a, i) => a + (Number(String(i.value).replace(/\D/g, '')) || 0), 0); m.querySelector('#tj').textContent = som(s); m.querySelector('#tw').innerHTML = s !== T() ? '⚠️ Jami bonus summasiga teng emas (' + som(T()) + ')' : ''; return s; };
+    const fill = () => {
+      if (mode === 'manual') return total();
+      const B = T(), n = ins.length; if (!n) return total();
+      let parts = mode === 'equal' || !tot ? c.map(() => B / n) : c.map(x => B * x.sum / tot);
+      parts = parts.map(v => Math.floor(v / 1000) * 1000); // mingtagacha yaxlitlash
+      parts[0] += B - parts.reduce((a, v) => a + v, 0);   // qoldiq — eng ko'p hissa qo'shganga
+      ins.forEach((i, k) => { i.value = parts[k]; }); total();
+    };
+    m.querySelectorAll('input[name=tm]').forEach(r => r.onchange = () => { mode = r.value; fill(); });
+    m.querySelector('#tb').oninput = fill;
+    ins.forEach(i => i.oninput = () => { mode = 'manual'; m.querySelector('input[name=tm][value=manual]').checked = true; total(); });
+    // eng ko'p hissa qo'shgan birinchi bo'lsin (qoldiq unga)
+    fill();
+    m.querySelector('[data-a="0"]').onclick = () => { m.remove(); res(null); };
+    m.querySelector('[data-a="1"]').onclick = () => {
+      const shares = {}; ins.forEach((i, k) => { shares[c[k].e.id] = Number(String(i.value).replace(/\D/g, '')) || 0; });
+      if (!total()) return toast('Bonus summasini kiriting', 'bad');
+      m.remove(); res({ mode, shares });
+    };
+  });
   const draw = () => {
     $('#atabs').innerHTML = [['d', '✅ Kunlik'], ['t', '📌 Topshiriq'], ['m', '🏆 Oylik']].map(([k, n]) => '<div class="chip' + (tab === k ? ' on' : '') + '" data-t="' + k + '">' + n + '</div>').join('');
-    $('#atabs').querySelectorAll('.chip').forEach(ch => ch.onclick = () => { tab = ch.dataset.t; LS.set('tatab', tab); draw(); });
+    $('#atabs').querySelectorAll('.chip').forEach(ch => ch.onclick = () => { tab = ch.dataset.t; LS.set('tatab', tab); draw(); load(); });
     const el = $('#abody'); let h = '';
     if (tab === 'd') {
       h += '<div class="card"><div class="row"><b style="flex:1">Ro\'yxat bandlari</b><button class="btn sm" id="add">➕ Qo\'shish</button></div>' +
-        (data.checklist.length ? '<div class="list">' + data.checklist.map(x => '<div class="it" style="cursor:default"><div class="main"><div class="t">' + (x.active === false ? '⏸️ ' : '') + esc(x.title) + '</div><div class="s">' + (x.photo ? '📷 · ' : '') + esc(whoText(x)) + '</div></div>' +
+        (data.checklist.length ? '<div class="list">' + data.checklist.map(x => '<div class="it" style="cursor:default"><div class="main"><div class="t">' + (x.active === false ? '⏸️ ' : '') + esc(x.title) + '</div><div class="s">' + itemSub(x) + '</div></div>' +
           '<button class="btn sm sec" data-ed="cl" data-id="' + x.id + '">✏️</button></div>').join('') + '</div>' : '<div class="empty">Hali band yo\'q. Masalan: «Vitrinani artish», «Sut mahsulotlari muddatini tekshirish».</div>') + '</div>';
       h += '<div class="card"><div class="row"><b style="flex:1">Bajarilishi</b><input type="date" id="dt" value="' + date + '" max="' + data.today + '" style="flex:0 0 auto;width:auto;padding:6px"></div>';
-      const items = data.checklist.filter(x => x.active !== false);
+      const items = data.checklist.filter(x => x.active !== false && kindOfX(x) !== 'shared');
+      const shared = data.checklist.filter(x => x.active !== false && kindOfX(x) === 'shared');
+      if (shared.length) {
+        const nd = shared.filter(x => data.sharedD[x.id] && data.sharedD[x.id].st !== 'ret').length;
+        h += '<details class="emp" open><summary><b>👥 Umumiy bandlar</b> <span class="muted">' + nd + ' / ' + shared.length + '</span><div class="bar"><i style="width:' + Math.round(nd / shared.length * 100) + '%"></i></div></summary>' +
+          shared.map(x => { const r = data.sharedD[x.id]; return '<div class="it" style="cursor:default;align-items:flex-start"><div style="flex:0 0 24px">' + (r ? (ST[r.st] || ST.done)[0] : '⬜') + '</div><div class="main"><div class="t">' + esc(x.title) + '</div>' + (r ? '<div class="s" style="color:var(--ok);font-weight:600">Bajardi: ' + esc(r.name || '—') + '</div>' + repLine(r) + revBtns('ds', '', x.id, '', r) : '<div class="s">hali hech kim bajarmagan</div>') + '</div></div>'; }).join('') + '</details>';
+      }
       h += emps().map(e => {
         const rep = (data.reports[e.id] || {}).d || {};
         const mine = items.filter(x => !x.who || x.who === 'all' || x.who.includes(e.id));
@@ -1329,12 +1410,12 @@ async function screenTasksAdmin() {
     } else if (tab === 't') {
       h += '<button class="btn" id="add" style="margin-bottom:10px">➕ Yangi topshiriq</button>';
       h += data.tasks.length ? data.tasks.slice().sort((a, b) => a.closed - b.closed || b.created - a.created).map(x => {
-        const as = assignees(x);
-        const done = as.filter(e => { const r = ((data.reports[e.id] || {}).t || {})[x.id]; return r && r.st === 'ok'; }).length;
+        const as = assignees(x), sh = kindOfX(x) === 'shared', sr = sh ? data.sharedT[x.id] : null;
+        const done = sh ? (sr && sr.st === 'ok' ? 1 : 0) : as.filter(e => { const r = ((data.reports[e.id] || {}).t || {})[x.id]; return r && r.st === 'ok'; }).length;
         return '<div class="card tk' + (x.closed ? ' okd' : '') + '"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-weight:700">' + (x.closed ? '🔒 ' : '') + esc(x.title) + '</div>' + (x.desc ? '<div class="muted">' + esc(x.desc) + '</div>' : '') +
-          '<div class="s muted">' + (x.due ? '📅 ' + dshort(x.due) + ' · ' : '') + (x.photo ? '📷 · ' : '') + esc(whoText(x)) + ' · ✅ ' + done + '/' + as.length + '</div></div>' +
+          '<div class="s muted">' + (x.due ? '📅 ' + dshort(x.due) + ' · ' : '') + itemSub(x) + ' · ✅ ' + done + '/' + (sh ? 1 : as.length) + '</div></div>' +
           '<button class="btn sm sec" data-ed="task" data-id="' + x.id + '" style="flex:0 0 auto">✏️</button></div>' +
-          '<div class="list">' + as.map(e => { const r = ((data.reports[e.id] || {}).t || {})[x.id]; return '<div class="it" style="cursor:default;align-items:flex-start"><div style="flex:0 0 24px">' + (r ? (ST[r.st] || ST.done)[0] : '⬜') + '</div><div class="main"><div class="t">' + esc(e.name) + '</div>' + (r ? repLine(r) + revBtns('t', e.id, x.id, '', r) : '<div class="s">hali bajarilmagan</div>') + '</div></div>'; }).join('') + '</div>' +
+          '<div class="list">' + (sh ? '<div class="it" style="cursor:default;align-items:flex-start"><div style="flex:0 0 24px">' + (sr ? (ST[sr.st] || ST.done)[0] : '⬜') + '</div><div class="main">' + (sr ? '<div class="t">Bajardi: ' + esc(sr.name || '—') + '</div>' + repLine(sr) + revBtns('ts', '', x.id, '', sr) : '<div class="s">hali hech kim bajarmagan</div>') + '</div></div>' : '') + (sh ? [] : as).map(e => { const r = ((data.reports[e.id] || {}).t || {})[x.id]; return '<div class="it" style="cursor:default;align-items:flex-start"><div style="flex:0 0 24px">' + (r ? (ST[r.st] || ST.done)[0] : '⬜') + '</div><div class="main"><div class="t">' + esc(e.name) + '</div>' + (r ? repLine(r) + revBtns('t', e.id, x.id, '', r) : '<div class="s">hali bajarilmagan</div>') + '</div></div>'; }).join('') + '</div>' +
           '<button class="btn sm sec" data-close="' + x.id + '" data-c="' + (x.closed ? '0' : '1') + '" style="margin-top:6px">' + (x.closed ? '🔓 Qayta ochish' : '🔒 Yopish (xodimlardan yashirish)') + '</button></div>';
       }).join('') : '<div class="card empty">Topshiriq yo\'q</div>';
     } else {
@@ -1342,6 +1423,7 @@ async function screenTasksAdmin() {
         '<div class="row" style="margin-top:8px"><button class="btn" id="add">➕ Yangi maqsad</button><button class="btn sec" id="copy">📋 O\'tgan oydan nusxa</button></div></div>';
       h += data.goals.length ? data.goals.map(g => {
         const as = assignees(g);
+        if (g.team) return teamAdminCard(g, as);
         return '<div class="card tk"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:17px">' + esc(g.title) + '</div>' + (g.desc ? '<div class="muted">' + esc(g.desc) + '</div>' : '') +
           '<div class="s muted">Maqsad: ' + fmt(g.target) + ' ' + esc(g.unit || '') + (g.photo ? ' · 📷' : '') + ' · ' + esc(whoText(g)) + '</div></div>' + (g.bonus ? '<div class="bonus">🎁 ' + esc(g.bonus) + '</div>' : '') +
           '<button class="btn sm sec" data-ed="goal" data-id="' + g.id + '" style="flex:0 0 auto;margin-left:6px">✏️</button></div>' +
@@ -1375,6 +1457,12 @@ async function screenTasksAdmin() {
       await busy(b, async () => { await tadm('review', { kind: b.dataset.k, emp: b.dataset.emp, id: b.dataset.id, entry: b.dataset.e, st: b.dataset.rv, rc, date, month }); await load(); });
     });
     el.querySelectorAll('[data-close]').forEach(b => b.onclick = () => busy(b, async () => { await tadm('task_close', { id: b.dataset.close, closed: b.dataset.c === '1' }); await load(); }));
+    el.querySelectorAll('[data-taw]').forEach(b => b.onclick = async () => {
+      const g = data.goals.find(z => z.id === b.dataset.taw), on = b.dataset.on === '1';
+      if (!on) { if (!await confirmBox('Jamoa bonusi bekor qilinsinmi?', 'Bekor qilish')) return; return busy(b, async () => { await tadm('team_award', { id: g.id, on: false, month }); toast('Bonus bekor qilindi', 'ok'); await load(); }); }
+      const r = await teamAwardSheet(g, assignees(g)); if (!r) return;
+      await busy(b, async () => { await tadm('team_award', Object.assign({ id: g.id, on: true, month }, r)); toast('Jamoa bonusi tasdiqlandi 🎁', 'ok'); await load(); });
+    });
     el.querySelectorAll('[data-aw]').forEach(b => b.onclick = async () => {
       const g = data.goals.find(z => z.id === b.dataset.aw), e = data.employees.find(z => z.id === b.dataset.emp), on = b.dataset.on === '1';
       if (on && !await confirmBox('<b>' + esc(e.name) + '</b> uchun «' + esc(g.title) + '» bo\'yicha bonus' + (g.bonus ? ' (<b>' + esc(g.bonus) + '</b>)' : '') + ' tasdiqlansinmi?', 'Tasdiqlash')) return;
@@ -1395,19 +1483,34 @@ async function screenTasksAdmin() {
         '<label>Bonus</label><input id="eb" maxlength="120" value="' + esc(x.bonus || '') + '" placeholder="Masalan: 200 000 so\'m">' : '') +
       '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin-top:12px"><input type="checkbox" id="ep" style="width:22px;height:22px"' + (x.photo ? ' checked' : '') + '> 📷 Rasm hisobot majburiy</label>' +
       (kind === 'cl' ? '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="ea" style="width:22px;height:22px"' + (x.active !== false ? ' checked' : '') + '> Faol (har kuni ko\'rinadi)</label>' : '') +
-      '<label>Kimga</label><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="radio" name="ew" value="all" style="width:20px;height:20px"' + (all ? ' checked' : '') + '> Hamma xodimlarga</label>' +
+      (kind === 'goal' ? '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="etm" style="width:22px;height:22px"' + (x.team ? ' checked' : '') + '> 👥 Jamoa maqsadi (hamma hisobotlari qo\'shiladi)</label>' :
+        '<label>Turi</label>' + Object.entries(KINDS).map(([k, v]) => '<label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;margin:4px 0"><input type="radio" name="ek" value="' + k + '" style="width:20px;height:20px;flex:0 0 20px"' + (kindOfX(x) === k ? ' checked' : '') + '><span><b>' + v[0] + ' ' + v[1] + '</b><br><span class="muted">' + v[2] + '</span></span></label>').join('')) +
+      '<div id="ewho"><label>Kimga</label><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="radio" name="ew" value="all" style="width:20px;height:20px"' + (all ? ' checked' : '') + '> Hamma xodimlarga</label>' +
       '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="radio" name="ew" value="sel" style="width:20px;height:20px"' + (all ? '' : ' checked') + '> Tanlangan xodimlarga:</label>' +
-      '<div id="ews" style="padding-left:28px">' + data.employees.map(e => '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" value="' + e.id + '" style="width:20px;height:20px"' + (!all && x.who.includes(e.id) ? ' checked' : '') + '> ' + esc(e.name) + (e.active ? '' : ' <span class="muted">(yopilgan)</span>') + '</label>').join('') + '</div>' +
+      '<div id="ews" style="padding-left:28px">' + data.employees.map(e => '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" value="' + e.id + '" style="width:20px;height:20px"' + (!all && x.who.includes(e.id) ? ' checked' : '') + '> ' + esc(e.name) + (e.active ? '' : ' <span class="muted">(yopilgan)</span>') + '</label>').join('') + '</div></div>' +
       '<div class="row" style="margin-top:14px">' + (x.id ? '<button class="btn sec" id="edel" style="color:var(--bad);border-color:var(--bad);flex:0 0 52px">🗑️</button>' : '') + '<button class="btn sec" id="ex">Bekor</button><button class="btn" id="es">Saqlash</button></div>');
     m.querySelector('#ex').onclick = () => m.remove();
     m.querySelectorAll('#ews input').forEach(c => c.onchange = () => { m.querySelector('input[name=ew][value=sel]').checked = true; });
+    // Band/topshiriq: «Kimga» faqat Shaxsiy turida ko'rinadi
+    const syncWho = () => {
+      if (kind === 'goal') return;
+      const k = (m.querySelector('input[name=ek]:checked') || {}).value;
+      m.querySelector('#ewho').style.display = k === 'personal' ? '' : 'none';
+      if (k === 'personal') m.querySelector('input[name=ew][value=sel]').checked = true;
+    };
+    m.querySelectorAll('input[name=ek]').forEach(r => r.onchange = syncWho); syncWho();
     m.querySelector('#es').onclick = e => busy(e.currentTarget, async () => {
       const sel = m.querySelector('input[name=ew]:checked').value === 'sel' ? [...m.querySelectorAll('#ews input:checked')].map(c => c.value) : 'all';
-      if (Array.isArray(sel) && !sel.length) throw new Error('Kamida bitta xodimni belgilang');
+      if (kind === 'goal' && Array.isArray(sel) && !sel.length) throw new Error('Kamida bitta xodimni belgilang');
       const item = Object.assign({}, x, { title: m.querySelector('#et').value, desc: m.querySelector('#ed').value, photo: m.querySelector('#ep').checked, who: sel });
+      if (kind !== 'goal') {
+        item.kind = (m.querySelector('input[name=ek]:checked') || {}).value || 'each';
+        if (item.kind === 'personal') { item.who = [...m.querySelectorAll('#ews input:checked')].map(c => c.value); if (!item.who.length) throw new Error('Kamida bitta xodimni belgilang'); }
+        else item.who = 'all';
+      }
       if (kind === 'cl') item.active = m.querySelector('#ea').checked;
       if (kind === 'task') item.due = m.querySelector('#edu').value;
-      if (kind === 'goal') { item.target = Number(m.querySelector('#eg').value); item.unit = m.querySelector('#eu').value; item.bonus = m.querySelector('#eb').value; }
+      if (kind === 'goal') { item.target = Number(m.querySelector('#eg').value); item.unit = m.querySelector('#eu').value; item.bonus = m.querySelector('#eb').value; item.team = m.querySelector('#etm').checked; }
       if (!item.title.trim()) throw new Error('Nomini kiriting');
       await tadm(kind === 'cl' ? 'cl_save' : kind === 'task' ? 'task_save' : 'goal_save', { item, month });
       m.remove(); toast('Saqlandi', 'ok'); await load();
