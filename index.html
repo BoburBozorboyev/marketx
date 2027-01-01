@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#d32f2f">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -121,10 +121,72 @@ details.emp summary::-webkit-details-marker{display:none}
 .it .r .rq.no{color:var(--bad)}
 .bigcode{font-size:84px;font-weight:900;color:var(--pri);text-align:center;line-height:1;margin:10px 0;font-variant-numeric:tabular-nums;letter-spacing:2px}
 .hint{font-size:13px;color:var(--mute);background:#fff8e6;border:1px solid #f1dca6;border-radius:9px;padding:8px 10px;margin:8px 0}
+/* ===== MarketX dizayn v2 — minimalizm (qizil / sariq / oq) ===== */
+:root{--bg:#fff;--line:#eee9e3;--mute:#8a8178;--soft:#f5f3f0;--ink:#1f1a17}
+body{background:var(--bg)}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);min-height:56px;padding:6px 8px;gap:4px}
+header h1{font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px;min-width:0}
+header h1 small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+header button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;padding:0;color:#5d554e}
+header button:active{background:var(--soft)}
+.hlogo{width:30px;height:30px;border-radius:8px;flex:0 0 30px}
+main{padding:12px 14px 96px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:none}
+input,select,textarea{background:var(--soft);border:1px solid transparent;border-radius:12px;min-height:46px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:-1px;background:#fff;border-color:transparent}
+input[type=checkbox],input[type=radio]{min-height:0;accent-color:var(--pri)}
+label{color:var(--mute);font-size:12px;font-weight:500;letter-spacing:.2px}
+.btn{min-height:48px;border-radius:12px;font-weight:600;letter-spacing:.1px}
+.btn.sec{background:#fff;color:var(--pri);border-color:var(--line)}
+.btn.sm{min-height:38px;border-radius:10px}
+.list .it{border-bottom-color:var(--line)}
+.pill{background:var(--soft);color:var(--mute)}
+.scanbar{border-top:1px solid var(--line);padding:10px 14px 14px}
+.scanbar input{min-height:50px}
+.cam{flex:0 0 50px!important;height:50px;border-radius:12px;border:0;background:var(--yel);color:#b71c1c;display:flex;align-items:center;justify-content:center}
+.modal{background:rgba(20,16,12,.45)}
+.sheet{border-radius:20px 20px 0 0;padding:10px 16px 18px}
+.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#e3ddd6;margin:0 auto 12px}
+.chip{background:var(--soft);border:0;font-weight:500}
+.chip.on{background:var(--pri);color:#fff}
+#ttabs,#atabs,.utabs{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0;margin:0 -2px 12px;overflow-x:auto;scrollbar-width:none}
+#ttabs .chip,#atabs .chip,.utabs .chip{flex:1 0 auto;background:none;border-radius:0;padding:10px 8px;color:var(--mute);border-bottom:2px solid transparent;font-weight:500;text-align:center;white-space:nowrap}
+#ttabs .chip.on,#atabs .chip.on,.utabs .chip.on{color:var(--pri);border-bottom-color:var(--pri);font-weight:600;background:none}
+#ttabs .chip b{display:block;font-size:12px;font-weight:500;color:inherit;opacity:.8}
+.sbox{background:#fff}
+.sbox input{border:1px solid transparent;font-size:17px}
+.pt{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:14px}
+.ph,.thumb,.bigimg,.rph{background:#f7f4ef}
+.bar{height:6px;background:#f1ece6}
+.bar i{background:var(--pri)}
+.hint{background:var(--soft);border:0;border-radius:12px;color:#5d554e}
+.bonus{background:#fff6d6;border:0;color:#8a5a00}
+.tbadge{background:var(--pri)}
+.empty{color:var(--mute)}
+.sd{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.sd::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+/* Bosh ekran */
+.hsearch{display:flex;gap:8px;margin:2px 0 12px}
+.hsearch input{flex:1;min-height:50px;font-size:16px}
+.htask{padding:12px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;margin-bottom:4px}
+.htask .row{font-size:15px}
+.mrow{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.mrow:active{background:var(--soft)}
+.mrow .mi{width:24px;display:flex;justify-content:center;color:var(--pri)}
+.mrow .mt{flex:1;min-width:0;font-size:16px;font-weight:500}
+.mrow .mt small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:1px}
+.mrow .mc{color:#c9c1b8}
+.prm{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:15px}
+.prm>span{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.tgl{width:50px;height:30px;border-radius:15px;border:0;background:#ddd6ce;position:relative;cursor:pointer;flex:0 0 50px}
+.tgl span{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.tgl.on{background:var(--pri)}.tgl.on span{left:23px}
+.rdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pri);margin-left:6px;vertical-align:middle}
+.mrow:last-child{border-bottom:0}
 </style>
 </head>
 <body>
-<header><button id="back" aria-label="Orqaga" style="visibility:hidden">←</button><h1 id="title">MarketX</h1><button id="gear" aria-label="Sozlamalar">⚙</button></header>
+<header><button id="back" aria-label="Orqaga" style="visibility:hidden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h1 id="title">MarketX</h1><button id="gear" aria-label="Sozlamalar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <main id="view"></main>
 <div id="toast"></div>
 
@@ -169,6 +231,7 @@ async function api(method, body) {
     throw new ApiError((r.description || 'REGOS xatosi') + (r.error && ![401, 403, 404, 400].includes(r.error) ? ' [' + r.error + ']' : ''), r.error);
   }
   if (j.me) LS.set('me', j.me);
+  if (j.perms) LS.set('perms', j.perms);
   return j;
 }
 // Server orqali administrator amallari
@@ -360,10 +423,26 @@ const CAT = {
   reset() { this.store = {}; IDB.clear(); }
 };
 
+// ---------- Chiziqli belgilar (har qanday telefonda bir xil) ----------
+const ICO = (d, sz, c) => '<svg width="' + (sz || 22) + '" height="' + (sz || 22) + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || 'currentColor') + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const IC = {
+  scale: '<path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/>',
+  cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/>',
+  tasks: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  barcode: '<path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12"/>',
+  scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+};
+
 // ---------- Navigatsiya ----------
 const stack = [];
 let current = null;
+let onLeave = null;
 async function go(screen, push) {
+  if (onLeave) { const f = onLeave; onLeave = null; try { f(); } catch (e) {} }
+  $('main').style.paddingBottom = '';
   if (push !== false && current) stack.push(current);
   current = screen;
   setScan(null);
@@ -410,7 +489,7 @@ function setScan(handler, placeholder) {
   if (!handler) { if (bar) bar.remove(); return; }
   if (!bar) {
     bar = document.createElement('div'); bar.id = 'scanbar'; bar.className = 'scanbar';
-    bar.innerHTML = '<div class="row"><input id="scanin" inputmode="text" autocomplete="off" enterkeyhint="search"><button class="cam" id="camb" aria-label="Kamera">📷</button></div>';
+    bar.innerHTML = '<div class="row"><input id="scanin" inputmode="text" autocomplete="off" enterkeyhint="search"><button class="cam" id="camb" aria-label="Kamera">' + ICO(IC.scan, 24) + '</button></div>';
     document.body.appendChild(bar);
     $('#scanin').addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); const v = e.target.value.trim(); e.target.value = ''; if (v && scanHandler) scanHandler(v); }
@@ -663,30 +742,52 @@ const looksLikeCode = t => /^\d{6,14}$/.test(t) || /^\S{8,}$/.test(t);
 // =========================================================
 // EKRANLAR
 // =========================================================
+const can = k => !!(LS.get('perms', {}) || {})[k] || !!(LS.get('perms', {}) || {}).admin;
+function homeTitle() {
+  const me = LS.get('me', '');
+  $('#title').innerHTML = '<img class="hlogo" src="icon-192.png" alt=""><span style="min-width:0">MarketX' + (me ? '<small>' + esc(me) + '</small>' : '') + '</span>';
+  document.title = 'MarketX';
+}
 async function screenHome() {
-  setTitle('MarketX');
+  homeTitle();
   ADMIN = LS.get('admin', ''); // xotirada qolgan parol bosh ekranga qaytganda o'chiriladi
   if (!serverUrl()) {
-    $('#view').innerHTML = '<div class="banner"><img src="icon-192.png" alt=""><div><b>MarketX</b><span>Do\'kon xodimlari uchun</span></div></div>' +
-      '<div class="card" style="text-align:center;padding:24px 16px"><div style="font-size:44px">🔐</div><div class="big" style="margin:6px 0">Ilova hali sozlanmagan</div>' +
-      '<p class="muted">Sozlashni faqat administrator bajaradi.</p><button class="btn" id="setup">⚙ Sozlash (administrator)</button></div>';
+    $('#view').innerHTML = '<div style="text-align:center;padding:48px 16px"><div style="color:var(--pri)">' + ICO(IC.lock, 44) + '</div><div class="big" style="margin:10px 0 6px">Ilova hali sozlanmagan</div>' +
+      '<p class="muted">Sozlashni faqat administrator bajaradi.</p><button class="btn" id="setup" style="max-width:320px">Sozlash (administrator)</button></div>';
     $('#setup').onclick = () => openSettings();
     return;
   }
-  $('#view').innerHTML = '<div class="banner"><img src="icon-192.png" alt=""><div><b>MarketX</b><span>' + (LS.get('me', '') ? '👤 ' + esc(LS.get('me', '')) : 'Do\'kon xodimlari uchun') + '</span></div></div><div class="tiles">' +
-    '<div class="tile" data-k="scale"><span class="ic">⚖️</span>Tarozi kodlari<div class="muted">Vazn bilan sotiladigan mahsulotlar kodi</div></div>' +
-    '<div class="tile y" data-k="lookup"><span class="ic">🔎</span>Mahsulot ma\'lumoti<div class="muted">Narx, qoldiq va shtrix kodlar</div></div>' +
-    '<div class="tile" data-k="barcode"><span class="ic">🏷️</span>Shtrix kod qo\'shish<div class="muted">Mahsulotga yangi shtrix kod biriktirish</div></div>' +
-    '<div class="tile y" data-k="tasks"><span class="ic">📋</span>Vazifalar<span id="tcount"></span><div class="muted">Kunlik ro\'yxat, topshiriqlar va oylik bonuslar</div></div>' +
-    '</div>';
-  $('#view').querySelectorAll('.tile').forEach(t => t.onclick = () => { const k = t.dataset.k; if (k === 'scale') go(screenScale); else if (k === 'lookup') go(screenLookup); else if (k === 'tasks') go(screenTasks); else go(screenBarcodes()); });
-  // Bajarilmagan vazifalar soni
+  const row = (k, ic, t, sub) => '<div class="mrow" data-k="' + k + '"><span class="mi">' + ICO(IC[ic]) + '</span><span class="mt">' + t + '<small id="sub_' + k + '">' + (sub || '') + '</small></span><span class="mc">' + ICO(IC.chev, 18) + '</span></div>';
+  $('#view').innerHTML =
+    '<div class="hsearch"><input id="hq" placeholder="Nom, kod yoki shtrix…" autocomplete="off" enterkeyhint="search"><button class="cam" id="hcam" aria-label="Skanerlash">' + ICO(IC.scan, 24) + '</button></div>' +
+    '<div class="htask" id="htask"><div class="row"><span>Bugungi vazifalar</span><b id="htn" style="flex:0 0 auto">…</b></div><div class="bar"><i id="htb" style="width:0%"></i></div></div>' +
+    '<div id="menu">' +
+    row('scale', 'scale', 'Tarozi kodlari') +
+    (can('orders') ? row('orders', 'cart', 'Buyurtmalar') : '') +
+    row('tasks', 'tasks', 'Vazifalar') +
+    row('lookup', 'info', 'Mahsulot ma\'lumoti') +
+    row('barcode', 'barcode', 'Shtrix kod qo\'shish') + '</div>';
+  const open = k => { if (k === 'scale') go(screenScale); else if (k === 'lookup') go(screenLookup); else if (k === 'tasks') go(screenTasks); else if (k === 'orders') go(screenOrders); else go(screenBarcodes()); };
+  $('#menu').querySelectorAll('.mrow').forEach(r => r.onclick = () => open(r.dataset.k));
+  $('#htask').onclick = () => go(screenTasks);
+  // Bosh ekrandagi qidiruv: natija «Mahsulot ma'lumoti»da ochiladi
+  const lookupWith = async term => { await go(screenLookup); if (term && scanHandler) scanHandler(term); };
+  $('#hq').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const v = e.target.value.trim(); if (v) lookupWith(v); } });
+  $('#hcam').onclick = async () => { const v = await cameraScan(); if (v) lookupWith(v); };
+  // Bugungi vazifalar
   tapi('my').then(d => {
-    const n = d.checklist.filter(x => !x.rep || x.rep.st === 'ret').length + d.tasks.filter(x => !x.rep || x.rep.st === 'ret').length;
-    const el = $('#tcount'); if (el && n) el.outerHTML = '<span class="tbadge">' + n + '</span>';
-  }).catch(() => {});
+    const items = d.checklist.concat(d.tasks), done = items.filter(x => x.rep && x.rep.st !== 'ret').length;
+    if ($('#htn')) { $('#htn').textContent = done + ' / ' + items.length; $('#htb').style.width = (items.length ? Math.round(done / items.length * 100) : 0) + '%'; }
+    const left = items.length - done; if ($('#sub_tasks')) $('#sub_tasks').textContent = left ? left + ' ta bajarilmagan' : (items.length ? 'Hammasi bajarildi' : '');
+  }).catch(() => { if ($('#htn')) $('#htn').textContent = '—'; });
   CAT.ensure(0, 0); // katalogni oldindan tayyorlab qo'yamiz
-  api('stock/get', { limit: 1 }).then(() => { const sp = document.querySelector('.banner span'); if (sp && LS.get('me', '')) sp.textContent = '👤 ' + LS.get('me', ''); }).catch(() => {});
+  // Ism va ruxsatlar yangilanadi; «Buyurtmalar» ruxsati o'zgargan bo'lsa — menyu qayta chiziladi
+  const had = can('orders');
+  api('stock/get', { limit: 1 }).then(() => { if (current !== screenHome) return; homeTitle(); if (can('orders') !== had) screenHome(); else if (can('orders')) ordersBadge(); }).catch(() => {});
+  if (had) ordersBadge();
+}
+function ordersBadge() {
+  ordList().then(l => { const n = l.filter(d => ordSt(d) === 'new').length, el = $('#sub_orders'); if (el) el.innerHTML = n ? n + ' ta yangi<span class="rdot"></span>' : ''; }).catch(() => {});
 }
 
 async function screenSettings() {
@@ -1047,7 +1148,7 @@ function attachFlow(code, stockId, ptId) {
 // ADMINISTRATOR: xodimlar kodlari va jurnal
 // =========================================================
 const dt = t => t ? new Date(t).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
-const ACTS = { barcode_add: '🏷️ Shtrix kod qo\'shdi', emp_add: '➕ Xodim qo\'shildi', emp_close: '🔒 Kirish yopildi', emp_open: '🔓 Kirish ochildi', emp_newcode: '🔄 Yangi kod berildi', emp_delete: '🗑️ Xodim o\'chirildi', task_add: '📌 Topshiriq berildi', bonus_on: '🎁 Bonus berildi', bonus_off: '✖️ Bonus bekor qilindi', team_bonus_on: '🎁 Jamoa bonusi', team_bonus_off: '✖️ Jamoa bonusi bekor qilindi' };
+const ACTS = { barcode_add: '🏷️ Shtrix kod qo\'shdi', emp_add: '➕ Xodim qo\'shildi', emp_close: '🔒 Kirish yopildi', emp_open: '🔓 Kirish ochildi', emp_newcode: '🔄 Yangi kod berildi', emp_delete: '🗑️ Xodim o\'chirildi', task_add: '📌 Topshiriq berildi', bonus_on: '🎁 Bonus berildi', bonus_off: '✖️ Bonus bekor qilindi', team_bonus_on: '🎁 Jamoa bonusi', team_bonus_off: '✖️ Jamoa bonusi bekor qilindi', perm_on: '🛒 Buyurtmalar ruxsati berildi', perm_off: '🛒 Buyurtmalar ruxsati olindi', order_add: '🛒 Buyurtma yaratildi', order_ok: '✅ Buyurtma kassaga yuborildi', order_back: '↩️ Buyurtma tahrirga qaytarildi', order_cancel: '✖️ Buyurtma bekor qilindi' };
 async function screenAdmin() {
   setTitle('Administrator');
   if (!serverUrl()) { $('#view').innerHTML = '<div class="card empty">Avval sozlamalarda server manzilini kiriting.</div>'; return; }
@@ -1071,6 +1172,7 @@ async function screenAdmin() {
     $('#el').innerHTML = list.length ? list.map((e, i) =>
       '<div class="it" style="cursor:default;flex-wrap:wrap"><div class="main"><div class="t">' + esc(e.name) + ' ' + (e.active ? '<span class="pill base">faol</span>' : '<span class="pill" style="background:#fde2e1;color:var(--bad)">yopilgan</span>') + '</div>' +
       '<div class="s">Kod: <b style="font-family:ui-monospace,monospace;color:var(--ink)">' + esc(e.code) + '</b> · Oxirgi faollik: ' + dt(e.seen) + '</div></div>' +
+      '<div class="prm"><span>' + ICO(IC.cart, 18) + ' Buyurtmalar</span><button class="tgl' + (e.perms && e.perms.orders ? ' on' : '') + '" data-a="perm" data-i="' + i + '" role="switch" aria-checked="' + !!(e.perms && e.perms.orders) + '" aria-label="Buyurtmalar ruxsati"><span></span></button></div>' +
       '<div class="row" style="flex:1 0 100%;margin-top:6px">' +
       (e.active ? '<button class="btn sm" data-a="close" data-i="' + i + '" style="background:var(--bad);border-color:var(--bad)">🔒 Kirishni yopish</button>' : '<button class="btn sm sec" data-a="open" data-i="' + i + '">🔓 Ochish</button>') +
       '<button class="btn sm sec" data-a="code" data-i="' + i + '">🔄 Yangi kod</button><button class="btn sm sec" data-a="del" data-i="' + i + '" style="color:var(--bad);border-color:var(--bad);flex:0 0 48px">🗑️</button></div></div>').join('')
@@ -1081,6 +1183,7 @@ async function screenAdmin() {
       if (a === 'code' && !await confirmBox('<b>' + esc(e.name) + '</b> uchun yangi kod berilsinmi? Eski kod ishlamay qoladi.', 'Yangi kod')) return;
       if (a === 'del' && !await confirmBox('<b>' + esc(e.name) + '</b> ro\'yxatdan butunlay o\'chirilsinmi? Kirish ham yopiladi.', 'O\'chirish')) return;
       await busy(b, async () => {
+        if (a === 'perm') { const on = !(e.perms && e.perms.orders); await adminApi('perm', { id: e.id, perm: 'orders', on }); toast(on ? e.name + ': buyurtmalarga ruxsat berildi' : e.name + ': buyurtmalar ruxsati olindi', 'ok'); }
         if (a === 'close' || a === 'open') { await adminApi('toggle', { id: e.id, active: a === 'open' }); toast(a === 'open' ? 'Kirish ochildi' : 'Kirish yopildi', 'ok'); }
         if (a === 'code') { const r = await adminApi('newcode', { id: e.id }); showCode(r, 'Yangi kod'); }
         if (a === 'del') { await adminApi('delete', { id: e.id }); toast('O\'chirildi', 'ok'); }
@@ -1187,7 +1290,7 @@ function compress(file, max, q) {
 const tm = t => t ? new Date(t).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '';
 const dshort = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '';
 const ST = { done: ['⏳', 'Tekshiruvda', '#9a6700'], ok: ['✅', 'Qabul qilindi', 'var(--ok)'], ret: ['↩️', 'Qaytarildi', 'var(--bad)'] };
-const stBadge = r => { const s = ST[r.st] || ST.done; return '<span class="pill" style="background:#fff;border:1px solid ' + s[2] + ';color:' + s[2] + '">' + s[0] + ' ' + s[1] + '</span>'; };
+const stBadge = r => { const s = ST[r.st] || ST.done; return '<span class="sd" style="color:' + s[2] + '">' + s[1] + '</span>'; };
 const KINDS = { shared: ['👥', 'Umumiy', 'Bittasi bajaradi — hammaga hisoblanadi'], each: ['🔁', 'Har kim', 'Har bir xodim o\'zi bajaradi'], personal: ['👤', 'Shaxsiy', 'Faqat tanlangan xodimlarga'] };
 const kindOfX = x => x.kind || (Array.isArray(x.who) ? 'personal' : 'each');
 const kindTag = x => { const k = KINDS[kindOfX(x)]; return '<span class="pill kt-' + kindOfX(x) + '">' + k[0] + ' ' + k[1] + '</span>'; };
@@ -1522,6 +1625,303 @@ async function screenTasksAdmin() {
     m.querySelector('#et').focus();
   };
   await load();
+}
+
+// =========================================================
+// BUYURTMALAR — chakana buyurtmalar (REGOS DocOrderDelivery)
+// Xodim yig'adi → «Tasdiqlash — kassaga» → REGOS POS kassasida chek uriladi.
+// Bekor qilish — faqat administrator.
+// =========================================================
+const ORD_ST = { new: ['Yangi', '#9a6700'], approved: ['Tasdiqlangan', '#3b6d11'], processing: ['Kassada', '#185fa5'], paying: ['To\'lanmoqda', '#185fa5'], finished: ['Bajarilgan', '#1e7d4f'], canceled: ['Bekor qilingan', '#b3261e'], return: ['Qaytarish', '#b3261e'] };
+function ordSt(d) {
+  const s = ((d.status && (d.status.name_var || d.status.name)) || d.status || '').toString().toLowerCase();
+  if (/cancel|отмен/.test(s)) return 'canceled';
+  if (/finish|заверш|выполн/.test(s)) return 'finished';
+  if (/return|возврат/.test(s)) return 'return';
+  if (/paying|оплат/.test(s)) return 'paying';
+  if (/process|обработ|сбор/.test(s)) return 'processing';
+  if (/approv|подтв/.test(s)) return 'approved';
+  return 'new';
+}
+const ordBadge = d => { const s = ORD_ST[ordSt(d)]; return '<span class="sd" style="color:' + s[1] + '">' + s[0] + '</span>'; };
+const custName = c => c ? ([c.last_name, c.first_name, c.middle_name].filter(Boolean).join(' ').trim() || c.name || '') : '';
+function ordName(d) {
+  const m = String(d.description || '').match(/^👤\s*([^\n]*)/);
+  return (d.customer && (d.customer.name || custName(d.customer))) || (m ? m[1].trim() : '') || 'Mijoz';
+}
+const cardNo = c => String((c && (c.barcode || c.code || c.number || c.id)) || '');
+const isPickup = t => /самовывоз|olib|pickup/i.test((t && t.name) || '');
+const nowSec = () => Math.floor(Date.now() / 1000);
+async function ordList() {
+  let j;
+  try { j = await api('docorderdelivery/get', { filters: [F('start_date', nowSec() - 30 * 86400)], limit: 100, offset: 0, sort_orders: [{ column: 'date', direction: 'DESC' }] }); }
+  catch (e) { if (e.code == null || e.code === 401 || e.code === 403) throw e; j = await api('docorderdelivery/get', { limit: 100, offset: 0 }); }
+  return (j.result || []).filter(d => !d.deleted_mark).sort((a, b) => (b.date || 0) - (a.date || 0));
+}
+async function ordLines(id) {
+  const j = await api('orderdeliveryoperation/get', { filters: [F('document_id', id)], limit: 250, offset: 0 });
+  return j.result || [];
+}
+const noOrders = () => { $('#view').innerHTML = '<div style="text-align:center;padding:48px 16px"><div style="color:var(--pri)">' + ICO(IC.lock, 40) + '</div><div class="big" style="margin:10px 0 6px">Ruxsat yo\'q</div><p class="muted">Buyurtmalar bilan ishlash uchun administrator ruxsat berishi kerak.</p></div>'; };
+
+// ---------- Ro'yxat ----------
+async function screenOrders() {
+  setTitle('Buyurtmalar');
+  if (!can('orders')) return noOrders();
+  let tab = LS.get('ordtab', 'active'), list = null;
+  const TABS = [['active', 'Aktiv'], ['new', 'Yangi'], ['approved', 'Tasdiqlangan'], ['finished', 'Bajarilgan'], ['canceled', 'Bekor']];
+  $('#view').innerHTML = '<button class="btn" id="onew">＋ Yangi buyurtma</button><div class="utabs" id="otabs" style="margin-top:14px"></div><div class="list" id="olist"><div class="empty"><span class="spin dk"></span></div></div>';
+  $('#onew').onclick = () => go(screenOrderNew);
+  const match = d => { const s = ordSt(d); return tab === 'active' ? ['new', 'approved', 'processing', 'paying'].includes(s) : tab === 'finished' ? s === 'finished' : tab === 'canceled' ? s === 'canceled' : s === tab; };
+  const draw = () => {
+    $('#otabs').innerHTML = TABS.map(([k, t]) => '<div class="chip' + (tab === k ? ' on' : '') + '" data-t="' + k + '">' + t + '</div>').join('');
+    $('#otabs').querySelectorAll('.chip').forEach(c => c.onclick = () => { tab = c.dataset.t; LS.set('ordtab', tab); draw(); load(); });
+    if (!list) return;
+    const L = list.filter(match);
+    $('#olist').innerHTML = L.length ? L.map((d, i) => '<div class="it" data-i="' + list.indexOf(d) + '"><div class="main"><div class="t">' + esc((d.code ? '№' + d.code : '№' + d.id) + ' · ' + ordName(d)) + '</div>' +
+      '<div class="s">' + esc([d.phone, d.from && d.from.name, d.delivery_type && d.delivery_type.name].filter(Boolean).join(' · ')) + '</div></div>' +
+      '<div class="r"><div>' + (d.amount != null ? fmt(d.amount, 0) : '—') + '</div>' + ordBadge(d) + '</div></div>').join('')
+      : '<div class="empty">Bu bo\'limda buyurtma yo\'q</div>';
+    $('#olist').querySelectorAll('.it').forEach(el => el.onclick = () => { const d = list[+el.dataset.i]; ordSt(d) === 'new' ? go(screenOrder(d)) : orderSheet(d); });
+  };
+  const load = async () => {
+    try { list = await ordList(); draw(); }
+    catch (e) { $('#olist').innerHTML = '<div class="empty">❌ ' + esc(e.message) + '</div>'; }
+  };
+  draw(); await load();
+}
+
+// ---------- Tasdiqlangan / yakunlangan buyurtma (ko'rish) ----------
+async function orderSheet(d) {
+  const st = ordSt(d);
+  const m = sheet('<h3>' + esc(d.code ? '№' + d.code : '№' + d.id) + ' · ' + esc(ordName(d)) + '</h3><div>' + ordBadge(d) + '</div>' +
+    '<div class="kv" style="margin-top:10px;font-size:14px">' +
+    (d.phone ? '<b>Telefon:</b><span>' + esc(d.phone) + '</span>' : '') + (d.from ? '<b>Manba:</b><span>' + esc(d.from.name || '') + '</span>' : '') +
+    (d.delivery_type ? '<b>Olish:</b><span>' + esc(d.delivery_type.name || '') + '</span>' : '') + (d.address ? '<b>Manzil:</b><span>' + esc(d.address) + '</span>' : '') +
+    (d.delivery_date ? '<b>Vaqt:</b><span>' + new Date(d.delivery_date * 1000).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</span>' : '') + '</div>' +
+    (d.description ? '<div class="hint" style="white-space:pre-line">' + esc(d.description) + '</div>' : '') +
+    '<div class="list" id="osl"><div class="empty"><span class="spin dk"></span></div></div>' +
+    '<div id="osb" style="margin-top:12px"></div>');
+  try {
+    const L = await ordLines(d.id), tot = L.reduce((a, l) => a + (+l.quantity || 0) * (+l.price || 0), 0);
+    m.querySelector('#osl').innerHTML = (L.map(l => '<div class="it" style="cursor:default"><div class="main"><div class="t">' + esc((l.item && l.item.name) || '#' + l.item_id) + '</div><div class="s">' + fmt(l.quantity) + ' × ' + fmt(l.price, 2) + '</div></div><div class="r">' + fmt((+l.quantity || 0) * (+l.price || 0), 0) + '</div></div>').join('') || '<div class="empty">Tovar yo\'q</div>') +
+      '<div class="it" style="cursor:default"><div class="main"><b>Jami</b></div><div class="r">' + fmt(d.amount != null ? d.amount : tot, 0) + ' so\'m</div></div>';
+  } catch (e) { m.querySelector('#osl').innerHTML = '<div class="empty">❌ ' + esc(e.message) + '</div>'; }
+  const admin = can('admin') && (LS.get('perms', {}) || {}).admin;
+  let h = '';
+  if (st === 'approved') h += '<button class="btn sec" data-a="edit">Qayta tahrirlash</button>';
+  if (admin && ['new', 'approved'].includes(st)) h += '<button class="btn sec" data-a="cancel" style="margin-top:8px;color:var(--bad)">Bekor qilish</button>';
+  if (['processing', 'paying'].includes(st)) h += '<div class="hint">Buyurtma kassada ochilgan. Uni endi kassir yakunlaydi.</div>';
+  h += '<button class="btn sec" data-a="x" style="margin-top:8px">Yopish</button>';
+  m.querySelector('#osb').innerHTML = h;
+  m.querySelector('[data-a="x"]').onclick = () => m.remove();
+  if (m.querySelector('[data-a="edit"]')) m.querySelector('[data-a="edit"]').onclick = e => busy(e.currentTarget, async () => {
+    await api('docorderdelivery/unlock', { ids: [d.id] }).catch(() => {});
+    await api('docorderdelivery/tobeginning', { id: d.id });
+    m.remove(); toast('Buyurtma tahrirga qaytarildi', 'ok'); go(screenOrder(d));
+  });
+  if (m.querySelector('[data-a="cancel"]')) m.querySelector('[data-a="cancel"]').onclick = async () => {
+    if (!await confirmBox('Buyurtma bekor qilinsinmi? Kassada ham ko\'rinmay qoladi.', 'Bekor qilish')) return;
+    await busy(null, async () => {
+      await api('docorderdelivery/unlock', { ids: [d.id] }).catch(() => {});
+      await api('docorderdelivery/setstatus', { id: d.id, status: 'Canceled' });
+      m.remove(); toast('Buyurtma bekor qilindi', 'ok'); if (current === screenOrders) screenOrders();
+    });
+  };
+}
+
+// ---------- Mijozni tanlash (faqat bazadan) ----------
+function pickCustomer() {
+  return new Promise(res => {
+    const m = sheet('<h3>Mijozni tanlash</h3><input id="cq" placeholder="Ism, telefon yoki karta raqami" autocomplete="off"><div class="list" id="cl" style="margin-top:8px"></div><button class="btn sec" id="cx" style="margin-top:10px">Bekor qilish</button>');
+    let t, list = [];
+    const run = async () => {
+      const q = m.querySelector('#cq').value.trim(); if (q.length < 2) { m.querySelector('#cl').innerHTML = ''; return; }
+      try {
+        const reqs = [api('retailcustomer/get', { search: q, limit: 30, offset: 0 })];
+        if (/^\d{5,}$/.test(q)) reqs.push(api('retailcard/get', { search: q, limit: 10, offset: 0 }).catch(() => null));
+        const [cj, kj] = await Promise.all(reqs);
+        list = (cj.result || []).filter(c => !c.deleted_mark);
+        // Karta bo'yicha topilgan mijozlar
+        for (const k of ((kj && kj.result) || [])) {
+          const cid = (k.customer && k.customer.id) || k.customer_id; if (!cid || list.some(c => c.id === cid)) continue;
+          let c = k.customer && k.customer.first_name != null ? k.customer : null;
+          if (!c) { try { const r = await api('retailcustomer/get', { filters: [F('id', cid)], limit: 1 }); c = r.result && r.result[0]; } catch (e) {} }
+          if (c) { c._card = k; list.unshift(c); }
+        }
+        m.querySelector('#cl').innerHTML = list.map((c, i) => '<div class="it" data-i="' + i + '"><div class="main"><div class="t">' + esc(custName(c) || '—') + '</div><div class="s">' + esc([c.main_phone, c.group && c.group.name, c._card ? 'karta ' + cardNo(c._card) : ''].filter(Boolean).join(' · ')) + '</div></div></div>').join('') || '<div class="empty">Topilmadi</div>';
+        m.querySelectorAll('#cl .it').forEach(el => el.onclick = () => { m.remove(); res(list[+el.dataset.i]); });
+      } catch (e) { m.querySelector('#cl').innerHTML = '<div class="empty">❌ ' + esc(e.message) + '</div>'; }
+    };
+    m.querySelector('#cq').oninput = () => { clearTimeout(t); t = setTimeout(run, 350); };
+    m.querySelector('#cx').onclick = () => { m.remove(); res(null); };
+    m.querySelector('#cq').focus();
+  });
+}
+
+// ---------- Yangi buyurtma ----------
+async function screenOrderNew() {
+  setTitle('Yangi buyurtma');
+  if (!can('orders')) return noOrders();
+  $('#view').innerHTML = '<div class="empty"><span class="spin dk"></span></div>';
+  let froms = [], types = [], pts = [], stocks = [];
+  try {
+    const [f, t] = await Promise.all([api('deliveryfrom/get', { limit: 100 }), api('deliverytype/get', { limit: 100 }).catch(() => ({ result: [] }))]);
+    froms = (f.result || []).filter(x => !x.deleted_mark); types = (t.result || []).filter(x => !x.deleted_mark);
+    [pts, stocks] = await Promise.all([ref('pricetype'), ref('stock')]);
+  } catch (e) { $('#view').innerHTML = '<div class="card empty">❌ ' + esc(e.message) + '</div>'; return; }
+  if (!froms.length) { $('#view').innerHTML = '<div class="card"><b>Buyurtma manbalari yo\'q</b><p class="muted">REGOS Online → Do\'konni boshqarish → «Buyurtma manbalari» (Источники заказов) bo\'limida kamida bitta manba yarating: masalan Telegram, Telefon.</p></div>'; return; }
+  const L = LS.get('ordlast', {});
+  const S = {
+    from: froms.some(x => String(x.id) === String(L.from)) ? L.from : froms[0].id,
+    type: types.length ? (types.some(x => String(x.id) === String(L.type)) ? L.type : types[0].id) : null,
+    pt: pts.some(x => String(x.id) === String(L.pt)) ? L.pt : (LS.get('lookup', {}).p || (pts[0] && pts[0].id)),
+    cust: null, cards: [], card: null, name: '', phone: '', addr: '', desc: '',
+    time: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+  };
+  const typeObj = () => types.find(x => String(x.id) === String(S.type));
+  const render = () => {
+    const c = S.cust, del = S.type && !isPickup(typeObj());
+    const ro = v => v ? ' readonly style="background:#fff;border:1px solid var(--line)"' : '';
+    $('#view').innerHTML =
+      '<label>Manba</label><div class="chips" style="flex-wrap:wrap;padding-top:2px">' + froms.map(x => '<div class="chip' + (String(x.id) === String(S.from) ? ' on' : '') + '" data-f="' + x.id + '">' + esc(x.name) + '</div>').join('') + '</div>' +
+      '<label>Mijoz</label>' + (c
+        ? '<div class="card" style="display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0"><div style="flex:1;min-width:0"><b>' + esc(custName(c)) + '</b><div class="muted">' + esc((c.group && c.group.name) || '') + '</div></div><button class="btn sec sm" id="cclr" aria-label="Bekor qilish">✕</button></div>' +
+          (S.cards.length > 1 ? '<select id="ocard" style="margin-top:6px"><option value="">Kartasiz</option>' + S.cards.map(k => '<option value="' + k.id + '"' + (S.card && S.card.id === k.id ? ' selected' : '') + '>Karta ' + esc(cardNo(k)) + '</option>').join('') + '</select>' : S.card ? '<div class="muted" style="margin-top:4px">Karta: ' + esc(cardNo(S.card)) + '</div>' : '')
+        : '<input id="oname" placeholder="Ism (ixtiyoriy)" value="' + esc(S.name) + '" autocomplete="off"><button class="btn sec" id="cpick" style="margin-top:6px">Bazadan tanlash</button>') +
+      '<label>Telefon</label><input id="ophone" inputmode="tel" placeholder="+998 …" value="' + esc(S.phone) + '"' + ro(c && S.phone) + '>' +
+      (types.length ? '<label>Qanday oladi</label><div class="chips" style="flex-wrap:wrap;padding-top:2px">' + types.map(x => '<div class="chip' + (String(x.id) === String(S.type) ? ' on' : '') + '" data-t="' + x.id + '">' + esc(x.name) + '</div>').join('') + '</div>' : '') +
+      (del ? '<label>Manzil</label><input id="oaddr" value="' + esc(S.addr) + '"' + ro(c && c.address) + '><label>Vaqt</label><input id="otime" type="datetime-local" value="' + esc(S.time) + '">' : '') +
+      '<label>Izoh</label><input id="odesc" maxlength="300" value="' + esc(S.desc) + '" placeholder="Masalan: non yangi bo\'lsin">' +
+      '<label>Narx turi</label><select id="opt">' + opts(pts, S.pt) + '</select>' +
+      '<button class="btn" id="ogo" style="margin-top:16px">Davom etish → tovarlar</button>';
+    const keep = () => { const v = id => $(id) ? $(id).value : undefined; if (v('#oname') !== undefined) S.name = v('#oname'); S.phone = v('#ophone'); if (v('#oaddr') !== undefined) S.addr = v('#oaddr'); if (v('#otime') !== undefined) S.time = v('#otime'); S.desc = v('#odesc'); S.pt = v('#opt'); };
+    $('#view').querySelectorAll('[data-f]').forEach(x => x.onclick = () => { keep(); S.from = x.dataset.f; render(); });
+    $('#view').querySelectorAll('[data-t]').forEach(x => x.onclick = () => { keep(); S.type = x.dataset.t; render(); });
+    if ($('#cpick')) $('#cpick').onclick = async () => {
+      keep(); const p = await pickCustomer(); if (!p) return;
+      S.cust = p; S.phone = p.main_phone || (p.phones || '').split(/[,;]/)[0] || S.phone; if (p.address) S.addr = p.address;
+      S.cards = []; S.card = p._card || null;
+      try { const k = await api('retailcard/get', { filters: [F('customer_id', p.id)], limit: 20 }); S.cards = (k.result || []).filter(x => !x.deleted_mark); if (!S.card && S.cards.length) S.card = S.cards[0]; } catch (e) {}
+      render();
+    };
+    if ($('#cclr')) $('#cclr').onclick = () => { keep(); S.cust = null; S.cards = []; S.card = null; S.phone = ''; S.addr = ''; render(); };
+    if ($('#ocard')) $('#ocard').onchange = e => { S.card = S.cards.find(k => String(k.id) === e.target.value) || null; };
+    $('#ogo').onclick = e => busy(e.currentTarget, async () => {
+      keep();
+      const del2 = S.type && !isPickup(typeObj());
+      const stockId = +(LS.get('lookup', {}).s || (stocks[0] && stocks[0].id) || 0);
+      const body = { date: nowSec(), from_id: +S.from, price_type_id: +S.pt };
+      if (stockId) body.stock_id = stockId;
+      if (S.cust) { body.customer_id = S.cust.id; if (S.card) body.card_id = S.card.id; }
+      if (S.phone.trim()) body.phone = S.phone.trim();
+      if (S.type) body.delivery_type_id = +S.type;
+      if (del2) { if (S.addr.trim()) body.address = S.addr.trim(); if (S.time) body.delivery_date = Math.floor(new Date(S.time).getTime() / 1000); }
+      const d1 = (S.cust ? '' : '👤 ' + (S.name.trim() || 'Mijoz')) + (S.desc.trim() ? (S.cust ? '' : '\n') + S.desc.trim() : '');
+      if (d1) body.description = d1;
+      const j = await api('docorderdelivery/add', body);
+      LS.set('ordlast', { from: S.from, type: S.type, pt: S.pt });
+      const doc = { id: j.result.new_id, date: body.date, description: body.description, phone: body.phone, stock: { id: stockId }, price_type: { id: +S.pt }, from: froms.find(x => String(x.id) === String(S.from)), delivery_type: typeObj(), customer: S.cust, status: { name_var: 'New' } };
+      toast('Buyurtma yaratildi', 'ok');
+      await go(screenOrder(doc), false); // forma tarixga qo'shilmaydi: orqaga — ro'yxatga
+    });
+  };
+  render();
+}
+
+// ---------- Buyurtma tarkibi (Yangi holatda) ----------
+function screenOrder(doc) {
+  return async function () {
+    setTitle('Buyurtma ' + (doc.code ? '№' + doc.code : '№' + doc.id));
+    if (!can('orders')) return noOrders();
+    let lines = [], locked = false;
+    const stockId = (doc.stock && doc.stock.id) || +(LS.get('lookup', {}).s || 0);
+    const ptId = (doc.price_type && doc.price_type.id) || LS.get('ordlast', {}).pt || LS.get('lookup', {}).p || 0;
+    $('#view').innerHTML = '<div class="card" style="padding:12px 14px"><div class="row"><div style="flex:1;min-width:0"><b>' + esc(ordName(doc)) + '</b><div class="muted">' + esc([doc.phone, doc.from && doc.from.name, doc.delivery_type && doc.delivery_type.name].filter(Boolean).join(' · ')) + '</div></div><span class="sd" style="color:#9a6700;flex:0 0 auto">Yangi</span></div>' +
+      '<div class="row" style="margin-top:10px;text-align:center"><div><div class="muted">Qator</div><b id="on">0</b></div><div><div class="muted">Dona</div><b id="oq">0</b></div><div><div class="muted">Summa</div><b id="os">0</b></div></div></div>' +
+      '<div class="list" id="ol"><div class="empty"><span class="spin dk"></span></div></div>';
+    onLeave = () => { if (locked) { locked = false; api('docorderdelivery/unlock', { ids: [doc.id] }).catch(() => {}); } };
+    const draw = () => {
+      $('#on').textContent = lines.length;
+      $('#oq').textContent = fmt(lines.reduce((a, l) => a + (+l.quantity || 0), 0));
+      $('#os').textContent = fmt(lines.reduce((a, l) => a + (+l.quantity || 0) * (+l.price || 0), 0), 0);
+      $('#ol').innerHTML = lines.length ? lines.map(l => '<div class="it" data-id="' + l.id + '"><div class="main"><div class="t">' + esc((l.item && l.item.name) || '#' + l.item_id) + '</div><div class="s">' + fmt(l.quantity) + ' × ' + fmt(l.price, 2) + '</div></div><div class="r">' + fmt((+l.quantity || 0) * (+l.price || 0), 0) + '</div></div>').join('')
+        : '<div class="empty">Hali tovar yo\'q. Shtrix kodni skanerlang yoki nomini yozing.</div>';
+      $('#ol').querySelectorAll('.it[data-id]').forEach(el => el.onclick = () => editLine(lines.find(z => String(z.id) === el.dataset.id)));
+    };
+    const qtySheet = (x, ex) => new Promise(res => {
+      const price = +x.price || 0;
+      const m = sheet('<div class="row" style="align-items:center">' + photo(x, 'thumb') + '<div style="min-width:0"><b>' + esc(x.item.name) + '</b><div class="muted">' + (price ? fmt(price, 2) + ' so\'m' : 'narx belgilanmagan') + (x.quantity ? ' · qoldiq ' + fmt(x.quantity.common) : '') + '</div></div></div>' +
+        (ex ? '<div class="hint">Buyurtmada bor: ' + fmt(ex.quantity) + '. Kiritilgan son unga qo\'shiladi.</div>' : '') +
+        '<label>Miqdor</label><div class="row"><button class="btn sec" data-d="-1" style="flex:0 0 56px;font-size:22px">−</button><input id="qq" inputmode="decimal" value="1" style="text-align:center;font-size:22px;font-weight:700"><button class="btn" data-d="1" style="flex:0 0 56px;font-size:22px">+</button></div>' +
+        '<div class="row" style="margin-top:10px"><span class="muted">Jami</span><b id="qt" style="text-align:right"></b></div>' +
+        '<div class="row" style="margin-top:12px"><button class="btn sec" data-a="0">Bekor</button><button class="btn" data-a="1">Qo\'shish</button></div>');
+      const qi = m.querySelector('#qq'); qi.select(); qi.focus();
+      const num = () => parseFloat(String(qi.value).replace(',', '.'));
+      const upd = () => { const q = num(); m.querySelector('#qt').textContent = q > 0 ? fmt(q * price, 0) + ' so\'m' : '—'; };
+      qi.oninput = upd; upd();
+      m.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { qi.value = Math.max(1, (num() || 0) + +b.dataset.d); upd(); });
+      qi.addEventListener('keydown', e => { if (e.key === 'Enter') m.querySelector('[data-a="1"]').click(); });
+      m.querySelector('[data-a="0"]').onclick = () => { m.remove(); res(null); };
+      m.querySelector('[data-a="1"]').onclick = () => {
+        const q = num(); if (!(q > 0)) return toast('Miqdorni kiriting', 'bad');
+        if (!price) return toast('Bu mahsulotga narx belgilanmagan — REGOS\'da narx qo\'ying', 'bad');
+        m.remove(); res({ q, price });
+      };
+    });
+    const addItem = async x => {
+      const ex = lines.find(l => l.item_id === x.item.id || (l.item && l.item.id === x.item.id));
+      const r = await qtySheet(x, ex); if (!r) return;
+      await busy(null, async () => {
+        if (ex) {
+          const row = { id: ex.id, quantity: (+ex.quantity || 0) + r.q };
+          await api('orderdeliveryoperation/edit', [row]); ex.quantity = row.quantity;
+        } else {
+          const row = { document_id: doc.id, item_id: x.item.id, quantity: r.q, price: r.price };
+          const j = await api('orderdeliveryoperation/add', [row]);
+          const id = j.result && ((j.result.ids && j.result.ids[0]) || j.result.new_id);
+          if (id) lines.unshift(Object.assign({ id, item: { id: x.item.id, name: x.item.name } }, row)); else lines = await ordLines(doc.id);
+        }
+        draw(); beep(true); toast('Qo\'shildi: ' + x.item.name, 'ok');
+      });
+    };
+    const editLine = l => {
+      const m = sheet('<h3>' + esc((l.item && l.item.name) || '#' + l.item_id) + '</h3><div class="muted">' + fmt(l.price, 2) + ' so\'m</div>' +
+        '<label>Miqdor</label><div class="row"><button class="btn sec" data-d="-1" style="flex:0 0 56px;font-size:22px">−</button><input id="eq" inputmode="decimal" value="' + l.quantity + '" style="text-align:center;font-size:22px;font-weight:700"><button class="btn" data-d="1" style="flex:0 0 56px;font-size:22px">+</button></div>' +
+        '<div class="row" style="margin-top:14px"><button class="btn sec" data-a="del" style="color:var(--bad)">O\'chirish</button><button class="btn" data-a="save">Saqlash</button></div>');
+      const qi = m.querySelector('#eq'), num = () => parseFloat(String(qi.value).replace(',', '.'));
+      m.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { qi.value = Math.max(1, (num() || 0) + +b.dataset.d); });
+      m.querySelector('[data-a="save"]').onclick = e => busy(e.currentTarget, async () => {
+        const q = num(); if (!(q > 0)) throw new Error('Miqdorni kiriting');
+        await api('orderdeliveryoperation/edit', [{ id: l.id, quantity: q }]); l.quantity = q; m.remove(); draw(); toast('Saqlandi', 'ok');
+      });
+      m.querySelector('[data-a="del"]').onclick = e => busy(e.currentTarget, async () => {
+        await api('orderdeliveryoperation/delete', [{ id: l.id }]); lines = lines.filter(z => z !== l); m.remove(); draw(); toast('O\'chirildi', 'ok');
+      });
+    };
+    setScan(term => busy(null, async () => {
+      const r = await resolveItem(term, stockId, ptId);
+      if (r.item) return addItem(r.item);
+      if (r.notFound) { beep(false); toast('«' + (r.mark ? r.mark.ean : term) + '» topilmadi', 'bad'); }
+    }), 'Skanerlang yoki yozing…');
+    // «Tasdiqlash — kassaga» pastki panelda, bosh barmoq ostida
+    { const bar = $('#scanbar'); if (bar) { const b = document.createElement('button'); b.className = 'btn'; b.id = 'oapprove'; b.style.cssText = 'margin:10px auto 0;max-width:720px;display:flex'; b.innerHTML = '✓ Tasdiqlash — kassaga'; bar.appendChild(b); $('main').style.paddingBottom = '160px'; } }
+    $('#oapprove').onclick = async e => {
+      if (!lines.length) return toast('Buyurtmada tovar yo\'q', 'bad');
+      if (!stockId) return toast('Ombor tanlanmagan — «Mahsulot ma\'lumoti»da omborni tanlang', 'bad');
+      if (!await confirmBox('Buyurtma tasdiqlanadi va kassada (REGOS POS) paydo bo\'ladi. Jami: <b>' + $('#os').textContent + ' so\'m</b>. Davom etasizmi?', 'Tasdiqlash')) return;
+      await busy(e.currentTarget, async () => {
+        await api('docorderdelivery/unlock', { ids: [doc.id] }).catch(() => {}); locked = false;
+        await api('docorderdelivery/setstatus', { id: doc.id, status: 'Approved' });
+        onLeave = null; beep(true); toast('Buyurtma kassaga yuborildi ✓', 'ok');
+        $('main').style.paddingBottom = '';
+        await back();
+      });
+    };
+    const [lk, ld] = await Promise.allSettled([api('docorderdelivery/lock', { ids: [doc.id] }), ordLines(doc.id)]);
+    if (lk.status === 'fulfilled') locked = true;
+    if (ld.status === 'fulfilled') { lines = ld.value; draw(); } else $('#ol').innerHTML = '<div class="empty">❌ ' + esc(ld.reason.message) + '</div>';
+  };
 }
 
 function ean13ok(v) { let s = 0; for (let i = 0; i < 12; i++) s += (+v[i]) * (i % 2 ? 3 : 1); return (10 - s % 10) % 10 === +v[12]; }
