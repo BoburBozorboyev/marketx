@@ -515,12 +515,12 @@ function setScan(handler, placeholder) {
     bar.innerHTML = '<div class="row"><input id="scanin" inputmode="text" autocomplete="off" enterkeyhint="search"><button class="cam" id="camb" aria-label="Kamera">' + ICO(IC.scan, 24) + '</button></div>';
     document.body.appendChild(bar);
     $('#scanin').addEventListener('keydown', e => {
-      if (e.key === 'Enter') { e.preventDefault(); const v = e.target.value.trim(); e.target.value = ''; if (v && scanHandler) scanHandler(v); }
+      if (e.key === 'Enter') { e.preventDefault(); const v = e.target.value.trim(); e.target.value = ''; e.target.blur(); if (v && scanHandler) scanHandler(v); }
     });
     $('#camb').onclick = async () => { const v = await cameraScan(); if (v && scanHandler) scanHandler(v); };
   }
   $('#scanin').placeholder = placeholder || 'Shtrix kod yoki nom…';
-  setTimeout(() => { if (!document.querySelector('.modal') && $('#scanin')) $('#scanin').focus({ preventScroll: true }); }, 50);
+  // Avtofokus yo'q — klaviatura faqat maydonga bosilganda ochiladi (TSD skaneri fokussiz ham ishlaydi)
 }
 let wedge = '', wedgeT = 0;
 document.addEventListener('keydown', e => {
